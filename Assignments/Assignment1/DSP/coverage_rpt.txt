@@ -1,0 +1,118 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /\DSP_tb#dut 
+=== Design Unit: work.DSP
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         2         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /\DSP_tb#dut 
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File DSP.v
+------------------------------------IF Branch------------------------------------
+    22                                     40004     Count coming in to IF
+    22              1                          4     	if (!rst_n) begin
+    31              1                      40000     	else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      16        16         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /\DSP_tb#dut  --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File DSP.v
+    1                                                module DSP(A, B, C, D, clk, rst_n, P);
+    2                                                parameter OPERATION = "ADD";
+    3                                                input  [17:0] A, B, D;
+    4                                                input  [47:0] C;
+    5                                                input clk, rst_n;
+    6                                                output reg  [47:0] P;
+    7                                                
+    8                                                wire [18:0] adder_out_stg1;
+    9                                                reg  [18:0] adder_out_stg2 ;
+    10                                               reg  [17:0] B_reg, D_reg, A_reg_stg1 , A_reg_stg2;
+    11                                               reg  [47:0] C_reg, mult_out;
+    12                                               
+    13                                               generate
+    14                                               	if (OPERATION == "ADD") begin
+    15              1                      10003     		assign adder_out_stg1 = D_reg + B_reg;
+    16                                               	end
+    17                                               	else if (OPERATION == "SUBTRACT") begin
+    18                                               		assign adder_out_stg1 = D_reg - B_reg;
+    19                                               	end
+    20                                               endgenerate
+    21              1                      40004     always @(posedge clk or negedge rst_n) begin
+    22                                               	if (!rst_n) begin
+    23                                               		// reset
+    24              1                          4     		 A_reg_stg1 <= 0;
+    25              1                          4     		 A_reg_stg2 <= 0;
+    26              1                          4     		 B_reg <= 0;
+    27              1                          4     		 D_reg <= 0;
+    28              1                          4     		 mult_out <= 0;
+    29              1                          4     		 P <= 0;
+    30                                               	end
+    31                                               	else begin
+    32              1                      40000     		A_reg_stg1 <= A;
+    33              1                      40000     		A_reg_stg2 <= A_reg_stg1;
+    34              1                      40000     		B_reg <= B;
+    35              1                      40000     		C_reg <= C;
+    36              1                      40000     		D_reg <= D; 
+    37              1                      40000     		adder_out_stg2 <= adder_out_stg1; 
+    38                                               		if (OPERATION == "ADD") begin
+    39              1                      40000     			P <= mult_out + C_reg;
+    40                                               		end
+    41                                               		else if (OPERATION == "SUBTRACT") begin
+    42                                               			P <= mult_out - C_reg;
+    43                                               		end
+    44              1                      40000     		mult_out <= A_reg_stg2 * adder_out_stg2;
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        694       694         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /\DSP_tb#dut  --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                           A[0-17]           1           1      100.00 
+                                  A_reg_stg1[0-17]           1           1      100.00 
+                                  A_reg_stg2[0-17]           1           1      100.00 
+                                           B[0-17]           1           1      100.00 
+                                       B_reg[0-17]           1           1      100.00 
+                                           C[0-47]           1           1      100.00 
+                                       C_reg[0-47]           1           1      100.00 
+                                           D[0-17]           1           1      100.00 
+                                       D_reg[0-17]           1           1      100.00 
+                                           P[0-47]           1           1      100.00 
+                              adder_out_stg1[0-18]           1           1      100.00 
+                              adder_out_stg2[0-18]           1           1      100.00 
+                                               clk           1           1      100.00 
+                                    mult_out[0-36]           1           1      100.00 
+                                             rst_n           1           1      100.00 
+
+Total Node Count     =        347 
+Toggled Node Count   =        347 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (694 of 694 bins)
+
+
+Total Coverage By Instance (filtered view): 100.00%
+

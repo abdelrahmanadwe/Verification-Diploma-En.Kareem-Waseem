@@ -1,0 +1,466 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /adder_tb/dut
+=== Design Unit: work.adder
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         2         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /adder_tb/dut
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File adder.v
+------------------------------------IF Branch------------------------------------
+    11                                      1010     Count coming in to IF
+    11              1                         39           if (reset)
+    13              1                        971           else
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       3         3         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /adder_tb/dut --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File adder.v
+    1                                                module adder (
+    2                                                    input  clk,
+    3                                                    input  reset,
+    4                                                    input  signed [3:0] A,	// Input data A in 2's complement
+    5                                                    input  signed [3:0] B,	// Input data B in 2's complement
+    6                                                    output reg signed [4:0] C // Adder output in 2's complement
+    7                                                );
+    8                                                
+    9                                                   // Register output C
+    10              1                       1010        always @(posedge clk or posedge reset) begin
+    11                                                     if (reset)
+    12              1                         39     	     C <= 5'b0;
+    13                                                     else
+    14              1                        971     	     C <= A + B;
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         30        30         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /adder_tb/dut --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                            A[0-3]           1           1      100.00 
+                                            B[0-3]           1           1      100.00 
+                                            C[4-0]           1           1      100.00 
+                                               clk           1           1      100.00 
+                                             reset           1           1      100.00 
+
+Total Node Count     =         15 
+Toggled Node Count   =         15 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (30 of 30 bins)
+
+=================================================================================
+=== Instance: /adder_tb
+=== Design Unit: work.adder_tb
+=================================================================================
+
+Assertion Coverage:
+    Assertions                       1         1         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/adder_tb/#anonblk#179077330#35#4#/#ublk#179077330#35/immed__36
+                     adder_tb.sv(36)                    0          1
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         4         3         1    75.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /adder_tb
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File adder_tb.sv
+------------------------------------IF Branch------------------------------------
+    54                                      1001     Count coming in to IF
+    54              1                       1001           if (exepected_result == C) begin
+    57              1                    ***0***           else begin
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    63                                      1010     Count coming in to IF
+    63              1                         39           if (reset)
+    65              1                        971           else
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       1         0         1     0.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /adder_tb --
+
+  File adder_tb.sv
+----------------Focused Condition View-------------------
+Line       54 Item    1  (exepected_result == C)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+               Input Term   Covered  Reason for no coverage   Hint
+              -----------  --------  -----------------------  --------------
+  (exepected_result == C)         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target                 Non-masking condition(s)      
+ ---------  ---------  --------------------       -------------------------     
+  Row   1:    ***0***  (exepected_result == C)_0  -                             
+  Row   2:          1  (exepected_result == C)_1  -                             
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      26        25         1    96.15%
+
+================================Statement Details================================
+
+Statement Coverage for instance /adder_tb --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File adder_tb.sv
+    3                                                module adder_tb ();
+    4                                                
+    5                                                   logic clk,reset;
+    6                                                   logic signed [3:0] A;
+    7                                                   logic signed [3:0] B;
+    8                                                   logic signed [4:0] C; 
+    9                                                
+    10                                                  logic signed [4:0] exepected_result;
+    11                                                  int error_count,correct_count;
+    12                                                  
+    13              1                          1        adder_class adder_object = new;
+    14                                               
+    15                                                  adder dut(
+    16                                                    .clk(clk),
+    17                                                    .reset(reset),
+    18                                                     .A(A),	
+    19                                                     .B(B),	
+    20                                                     .C(C) 
+    21                                               	);
+    22                                               
+    23                                                  initial begin
+    24              1                          1           clk = 0;
+    25              1                          1           forever begin
+    26              1                       2003              #5 clk = ~clk;
+    26              2                       2002     
+    27                                                     end
+    28                                                  end
+    29              1                       1001        always @(posedge clk)begin
+    30              1                       1001           adder_object.Covgrp_A.sample();
+    31              1                       1001           adder_object.Covgrp_B.sample();
+    32                                                  end
+    33                                                  initial begin
+    34              1                          1           assert_reset();
+    35              1                          1           for (int i=0; i<1000; ++i) begin
+    35              2                       1000     
+    36                                                        assert(adder_object.randomize());
+    37              1                       1000              A = adder_object.A;
+    38              1                       1000              B = adder_object.B;
+    39              1                       1000              reset = adder_object.reset;
+    40              1                       1000              check_result();
+    41                                                     end
+    42              1                          1           $display("Correct_count = %0d, Errors = %0d", correct_count, error_count);
+    43              1                          1     	   $stop;
+    44                                                  end
+    45                                               
+    46                                                  task assert_reset();
+    47              1                          1           reset = 1;
+    48              1                          1           check_result();
+    49              1                          1           reset = 0;
+    50                                                  endtask 
+    51                                               
+    52                                                  task check_result();
+    53              1                       1001           @(negedge clk);
+    54                                                     if (exepected_result == C) begin
+    55              1                       1001              correct_count++;
+    56                                                     end
+    57                                                     else begin
+    58              1                    ***0***              error_count++;
+    59                                                     end
+    60                                                  endtask
+    61                                                  //golden_model
+    62              1                       1010        always @(posedge clk or posedge reset) begin
+    63                                                     if (reset)
+    64              1                         39     	     exepected_result <= 5'b0;
+    65                                                     else
+    66              1                        971     	     exepected_result <= A + B;
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        168        59       109    35.11%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /adder_tb --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                            A[0-3]           1           1      100.00 
+                                            B[0-3]           1           1      100.00 
+                                            C[0-4]           1           1      100.00 
+                                               clk           1           1      100.00 
+                                correct_count[0-8]           1           1      100.00 
+                                  correct_count[9]           0           1       50.00 
+                              correct_count[10-31]           0           0        0.00 
+                                 error_count[0-31]           0           0        0.00 
+                             exepected_result[0-4]           1           1      100.00 
+                                             reset           1           1      100.00 
+
+Total Node Count     =         84 
+Toggled Node Count   =         29 
+Untoggled Node Count =         55 
+
+Toggle Coverage      =      35.11% (59 of 168 bins)
+
+=================================================================================
+=== Instance: /adder_package
+=== Design Unit: work.adder_package
+=================================================================================
+
+Covergroup Coverage:
+    Covergroups                      2        na        na   100.00%
+        Coverpoints/Crosses          4        na        na        na
+            Covergroup Bins         12        12         0   100.00%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /adder_package/adder_class/Covgrp_A             100.00%        100          -    Covered              
+    covered/total bins:                                     6          6          -                      
+    missing/total bins:                                     0          6          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint A_cp                                   100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint A_cp_tr                                100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/adder_package::adder_class::Covgrp_A  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     6          6          -                      
+    missing/total bins:                                     0          6          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint A_cp                                   100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin A_data_0                                      257          1          -    Covered              
+        bin A_data_max                                    308          1          -    Covered              
+        bin A_data_min                                    327          1          -    Covered              
+        default bin A_data_default                         80                     -    Occurred             
+    Coverpoint A_cp_tr                                100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin A_data_0_max                                   82          1          -    Covered              
+        bin A_data_max_min                                103          1          -    Covered              
+        bin A_data_min_max                                106          1          -    Covered              
+ TYPE /adder_package/adder_class/Covgrp_B             100.00%        100          -    Covered              
+    covered/total bins:                                     6          6          -                      
+    missing/total bins:                                     0          6          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint B_cp                                   100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint B_cp_tr                                100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/adder_package::adder_class::Covgrp_B  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     6          6          -                      
+    missing/total bins:                                     0          6          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint B_cp                                   100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin B_data_0                                      223          1          -    Covered              
+        bin B_data_max                                    358          1          -    Covered              
+        bin B_data_min                                    289          1          -    Covered              
+        default bin B_data_default                        108                     -    Occurred             
+    Coverpoint B_cp_tr                                100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin B_data_0_max                                   84          1          -    Covered              
+        bin B_data_max_min                                 92          1          -    Covered              
+        bin B_data_min_max                                108          1          -    Covered              
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       2         2         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /adder_package --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File adder_package.sv
+    1                                                package adder_package;
+    2                                                
+    3                                                    typedef enum {MAXPOS = 7, ZERO = 0, MAXNEG = -8}corner_t;
+    4                                                
+    5                                                    class adder_class;
+    6                                                        rand logic reset;
+    7                                                        rand logic signed [3:0] A;	
+    8                                                        rand logic signed [3:0] B;	
+    9                                                
+    10                                                       constraint rst_constraint{
+    11                                                           //constraint_1
+    12                                                           reset dist {0 :/ 98, 1 :/ 2};
+    13                                                       }
+    14                                                       constraint A_B_constraint{
+    15                                                           A dist {MAXNEG :/35, [MAXNEG+1 : -1] :/4, ZERO :/27,[1 : MAXPOS-1] :/4, MAXPOS :/30};
+    16                                                           B dist {MAXNEG :/30, [MAXNEG+1 : -1] :/5, ZERO :/25,[1 : MAXPOS-1] :/5, MAXPOS :/35};
+    17                                                       }
+    18                                               
+    19                                                       covergroup Covgrp_A;
+    20                                                           A_cp : coverpoint A iff (!reset){
+    21                                                               bins A_data_0 = {ZERO};
+    22                                                               bins A_data_max = {MAXPOS};
+    23                                                               bins A_data_min = {MAXNEG};
+    24                                                               bins A_data_default = default;
+    25                                                           }
+    26                                                           A_cp_tr : coverpoint A iff(!reset){
+    27                                                               bins A_data_0_max =   (ZERO => MAXPOS);
+    28                                                               bins A_data_max_min = (MAXPOS => MAXNEG);
+    29                                                               bins A_data_min_max = (MAXNEG => MAXPOS);
+    30                                                           }
+    31                                                       endgroup
+    32                                               
+    33                                                       covergroup Covgrp_B;
+    34                                                           B_cp : coverpoint B iff (!reset){
+    35                                                               bins B_data_0 = {ZERO};
+    36                                                               bins B_data_max = {MAXPOS};
+    37                                                               bins B_data_min = {MAXNEG};
+    38                                                               bins B_data_default = default;
+    39                                                           }
+    40                                                           B_cp_tr : coverpoint B iff(!reset){
+    41                                                               bins B_data_0_max   =(ZERO => MAXPOS);
+    42                                                               bins B_data_max_min =(MAXPOS => MAXNEG);
+    43                                                               bins B_data_min_max =(MAXNEG => MAXPOS);
+    44                                                           }
+    45                                                       endgroup
+    46                                               
+    47                                                       function new();
+    48              1                          1                 Covgrp_A = new;
+    49              1                          1                 Covgrp_B = new;
+
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /adder_package/adder_class/Covgrp_A             100.00%        100          -    Covered              
+    covered/total bins:                                     6          6          -                      
+    missing/total bins:                                     0          6          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint A_cp                                   100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint A_cp_tr                                100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/adder_package::adder_class::Covgrp_A  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     6          6          -                      
+    missing/total bins:                                     0          6          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint A_cp                                   100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin A_data_0                                      257          1          -    Covered              
+        bin A_data_max                                    308          1          -    Covered              
+        bin A_data_min                                    327          1          -    Covered              
+        default bin A_data_default                         80                     -    Occurred             
+    Coverpoint A_cp_tr                                100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin A_data_0_max                                   82          1          -    Covered              
+        bin A_data_max_min                                103          1          -    Covered              
+        bin A_data_min_max                                106          1          -    Covered              
+ TYPE /adder_package/adder_class/Covgrp_B             100.00%        100          -    Covered              
+    covered/total bins:                                     6          6          -                      
+    missing/total bins:                                     0          6          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint B_cp                                   100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint B_cp_tr                                100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/adder_package::adder_class::Covgrp_B  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     6          6          -                      
+    missing/total bins:                                     0          6          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint B_cp                                   100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin B_data_0                                      223          1          -    Covered              
+        bin B_data_max                                    358          1          -    Covered              
+        bin B_data_min                                    289          1          -    Covered              
+        default bin B_data_default                        108                     -    Occurred             
+    Coverpoint B_cp_tr                                100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin B_data_0_max                                   84          1          -    Covered              
+        bin B_data_max_min                                 92          1          -    Covered              
+        bin B_data_min_max                                108          1          -    Covered              
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 2
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/adder_tb/#anonblk#179077330#35#4#/#ublk#179077330#35/immed__36
+                     adder_tb.sv(36)                    0          1
+
+Total Coverage By Instance (filtered view): 70.84%
+

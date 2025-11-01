@@ -1,0 +1,27 @@
+# vsim -voptargs="+acc" work.counter_top -coverage -sv_seed random -l slv.log 
+# Start time: 07:15:45 on Sep 18,2025
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# Loading sv_std.std
+# Loading work.counter_top(fast)
+# Loading work.counter_if(fast__1)
+# Loading work.counter_package(fast)
+# Loading work.counter_tb_sv_unit(fast)
+# Loading work.counter_tb(fast)
+# Loading work.counter(fast)
+# Loading work.counter_sva(fast)
+# Sv_Seed = 1873854509
+# ** Note: $stop    : counter_tb.sv(21)
+#    Time: 100010 ns  Iteration: 1  Instance: /counter_top/test
+# Break in Module counter_tb at counter_tb.sv line 21
+# ** Error: Acs sdne.
+# 
+#        Unable to replace existing ini file (D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment4/counter/counter_phase3.mpf).  File can not be renamed.
+# ** Error: Acs sdne.
+# 
+#        Unable to replace existing ini file (D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment4/counter/counter_phase3.mpf).  File can not be renamed.
+# ** Error: Acs sdne.
+# 
+#        Unable to replace existing ini file (D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment4/counter/counter_phase3.mpf).  File can not be renamed.
+# Saving coverage database on exit...
+# End time: 07:17:35 on Sep 18,2025, Elapsed time: 0:01:50
+# Errors: 3, Warnings: 2

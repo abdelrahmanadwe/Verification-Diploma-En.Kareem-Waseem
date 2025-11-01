@@ -1,0 +1,176 @@
+m255
+K4
+z2
+Z0 !s99 nomlopt
+R0
+R0
+R0
+R0
+!s11f MIXED_VERSIONS
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+dC:/questasim64_2021.1/examples
+T_opt
+!s110 1757777400
+VQP_jP1j;gm35OnASIVdmb0
+04 19 4 work vending_machine_top fast 0
+=1-a44cc850107e-68c58df8-27-3b9c
+!s124 OEM100
+o-quiet -auto_acc_if_foreign -work work +acc
+Z1 tCvgOpt 0
+n@_opt
+OL;O;2021.1;73
+vvending_machine
+Z2 DXx6 sv_std 3 std 0 22 9oUSJO;AeEaW`l:M@^WG92
+Z3 !s110 1757777394
+!i10b 1
+!s100 hHT1]8`7[@eMX_0Vc6Q8d0
+IC2U?0hC=OBRNQ8NTJgGg]1
+S1
+Z4 dD:/Verification Diploma En.Kareem Waseem/Labs/Lab4/Q2
+w1757691106
+8vending_machine.sv
+Fvending_machine.sv
+!i122 17
+L0 8 52
+Z5 VDg1SIo80bB@j0V0VzS_@n1
+Z6 OL;L;2021.1;73
+r1
+!s85 0
+31
+Z7 !s108 1757777394.000000
+Z8 !s107 vending_machine_top.sv|vending_machine_tb.sv|vending_machine_sva.sv|vending_machine_mon.sv|vending_machine_if.sv|vending_machine.sv|
+Z9 !s90 -reportprogress|300|vending_machine.sv|vending_machine_if.sv|vending_machine_mon.sv|vending_machine_sva.sv|vending_machine_tb.sv|vending_machine_top.sv|+cover|
+!i113 0
+Z10 !s102 +cover
+Z11 o+cover -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R1
+Yvending_machine_if
+R2
+R3
+!i10b 1
+!s100 KLQA9zmY:?jL2mM8:zMcD2
+IC<a?^`7AJ8DMC[1ADU?Gj2
+S1
+R4
+w1757704026
+8vending_machine_if.sv
+Fvending_machine_if.sv
+!i122 17
+L0 8 0
+R5
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 0
+R10
+R11
+R1
+vvending_machine_monitor
+R2
+R3
+!i10b 1
+!s100 :jX=Q1L]VVHUKBLc[7i803
+I4KnXGeD50lnmEgZ4F4ZG?1
+S1
+R4
+w1757777304
+8vending_machine_mon.sv
+Fvending_machine_mon.sv
+!i122 17
+L0 8 8
+R5
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 0
+R10
+R11
+R1
+vvending_machine_sva
+R2
+R3
+!i10b 1
+!s100 o1R6OKj3hnb2=gOR[Q_@[2
+I3QGfZ9iGEz:nFkf>D[8LJ2
+S1
+R4
+w1757776400
+8vending_machine_sva.sv
+Fvending_machine_sva.sv
+!i122 17
+L0 8 22
+R5
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 0
+R10
+R11
+R1
+vvending_machine_tb
+R2
+R3
+!i10b 1
+!s100 MYjbjP;[:`m2`o8ZKnRYg3
+I`lV`d9QW`F;z@R0`;]P3@0
+S1
+R4
+w1757691123
+8vending_machine_tb.sv
+Fvending_machine_tb.sv
+!i122 17
+L0 8 21
+R5
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 0
+R10
+R11
+R1
+vvending_machine_top
+R2
+R3
+!i10b 1
+!s100 Si52L]>M6[gL>V>R=4Z3m3
+I8lAhblgGzbNI`:jiHR2<z3
+S1
+R4
+w1757777237
+8vending_machine_top.sv
+Fvending_machine_top.sv
+!i122 17
+L0 8 18
+R5
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 0
+R10
+R11
+R1

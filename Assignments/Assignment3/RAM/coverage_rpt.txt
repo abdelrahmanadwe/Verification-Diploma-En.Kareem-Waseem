@@ -1,0 +1,249 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /RAM_tb/DUT
+=== Design Unit: work.RAM
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         3         2         1    66.66%
+
+================================Branch Details================================
+
+Branch Coverage for instance /RAM_tb/DUT
+NOTE: The modification timestamp for source file 'RAM.sv' has been altered since compilation.
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM.sv
+------------------------------------IF Branch------------------------------------
+    9                                        200     Count coming in to IF
+    9               1                        100             if(write)begin
+    13              1                        100             else if(read)begin
+                                         ***0***     All False Count
+Branch totals: 2 hits of 3 branches = 66.66%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       4         4         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /RAM_tb/DUT --
+NOTE: The modification timestamp for source file 'RAM.sv' has been altered since compilation.
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM.sv
+    1                                                module RAM(
+    2                                                    input clk,write,read,
+    3                                                    input [7:0] data_in,
+    4                                                    input [15:0] address,
+    5                                                    output reg [8:0] data_out
+    6                                                );
+    7                                                    logic [8:0] mem_array [int];
+    8               1                        200         always @(posedge clk) begin
+    9                                                        if(write)begin
+    10              1                        100                 mem_array[address] = {^data_in,data_in};
+    11              1                        100                 data_out = 0;
+    12                                                       end
+    13                                                       else if(read)begin
+    14              1                        100                 data_out = mem_array[address];
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         72        70         2    97.22%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /RAM_tb/DUT --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                     address[0-15]           1           1      100.00 
+                                               clk           1           1      100.00 
+                                      data_in[0-7]           1           1      100.00 
+                                     data_out[8-0]           1           1      100.00 
+                                              read           0           1       50.00 
+                                             write           1           0       50.00 
+
+Total Node Count     =         36 
+Toggled Node Count   =         34 
+Untoggled Node Count =          2 
+
+Toggle Coverage      =      97.22% (70 of 72 bins)
+
+=================================================================================
+=== Instance: /RAM_tb
+=== Design Unit: work.RAM_tb
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         1         1    50.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /RAM_tb
+NOTE: The modification timestamp for source file 'RAM_tb.sv' has been altered since compilation.
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_tb.sv
+------------------------------------IF Branch------------------------------------
+    67                                       100     Count coming in to IF
+    67              1                        100             end
+    70              1                    ***0***             end
+Branch totals: 1 hit of 2 branches = 50.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       1         0         1     0.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /RAM_tb --
+NOTE: The modification timestamp for source file 'RAM_tb.sv' has been altered since compilation.
+
+  File RAM_tb.sv
+----------------Focused Condition View-------------------
+Line       67 Item    1  (data_out == data_read_expect_assoc[address])
+Condition totals: 0 of 1 input term covered = 0.00%
+
+                                     Input Term   Covered  Reason for no coverage   Hint
+                                    -----------  --------  -----------------------  --------------
+  (data_out == data_read_expect_assoc[address])         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target                                       Non-masking condition(s)      
+ ---------  ---------  --------------------                             -------------------------     
+  Row   1:    ***0***  (data_out == data_read_expect_assoc[address])_0  -                             
+  Row   2:          1  (data_out == data_read_expect_assoc[address])_1  -                             
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      36        35         1    97.22%
+
+================================Statement Details================================
+
+Statement Coverage for instance /RAM_tb --
+NOTE: The modification timestamp for source file 'RAM_tb.sv' has been altered since compilation.
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File RAM_tb.sv
+    1                                                module RAM_tb();
+    2                                                    localparam TESTS = 100;
+    3                                                
+    4                                                    logic clk,write,read;
+    5                                                    logic [7:0] data_in;
+    6                                                    logic [15:0] address;
+    7                                                    logic [8:0] data_out;
+    8                                                
+    9                                                    logic [15:0] address_array[];
+    10                                                   logic [7:0] data_to_write_array[];
+    11                                                   logic [8:0] data_read_expect_assoc [int];
+    12                                                   logic [8:0] data_read_queue[$];
+    13                                                   
+    14                                                   int correct_count,error_count;
+    15                                               
+    16                                                   initial begin
+    17              1                          1             clk = 0;
+    18              1                          1             forever begin
+    19              1                        401                 #5 clk = ~clk;
+    19              2                        400     
+    20                                                       end
+    21                                                   end
+    22                                                   RAM DUT(.*);
+    23                                               
+    24                                                   initial begin
+    25              1                          1             stimulus_gen();
+    26              1                          1             golden_model();
+    27              1                          1             write = 1;
+    28              1                          1             read = 0;
+    29              1                          1             for (int i=0; i<TESTS; ++i) begin  
+    29              2                        100     
+    30                                                           address = address_array[i];
+    31              1                        100                 data_in = data_to_write_array[i];
+    32              1                        100                 @(negedge clk);
+    33              1                        100             end
+    34                                                       write = 0;
+    35              1                          1             read = 1;
+    36              1                          1             for (int i=0; i<TESTS; ++i) begin
+    37              1                          1                 address = address_array[i];
+    37              2                        100     
+    38                                                           check9Bits();
+    39              1                        100                 data_read_queue.push_back(data_out);  
+    40              1                        100             end
+    41              1                        100     
+    42                                                       while(data_read_queue.size()) begin
+    43                                                           $display("data[%0d] = %9b", TESTS - data_read_queue.size(), data_read_queue.pop_front());
+    44              1                        101             end
+    45              1                        100     
+    46                                                       $display("Correct = %0d, Errors = %0d", correct_count, error_count);
+    47                                                       $stop;
+    48              1                          1         end
+    49              1                          1         task stimulus_gen();
+    50                                                       address_array = new[TESTS];
+    51                                                       data_to_write_array = new[TESTS];
+    52              1                          1             for (int i=0; i<TESTS; ++i) begin
+    53              1                          1                 address_array[i] = $random;
+    54              1                          1                 data_to_write_array[i] = $random;
+    54              2                        100     
+    55              1                        100             end
+    56              1                        100     
+    57                                                   endtask
+    58                                                   task golden_model();
+    59                                                       for (int i=0; i<TESTS; ++i) begin
+    60                                                           data_read_expect_assoc[address_array[i]] ={^ data_to_write_array[i], data_to_write_array[i]};
+    61              1                          1             end
+    61              2                        100     
+    62              1                        100         endtask
+    63                                                   task check9Bits();
+    64                                                       @(negedge clk);
+    65                                                       if (data_out==data_read_expect_assoc[address])begin
+    66              1                        100                 correct_count++;
+    67                                                       end
+    68              1                        100             else begin
+    69                                                           error_count++;
+    70                                                       end
+    71              1                    ***0***         endtask
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        200        83       117    41.50%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /RAM_tb --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                     address[0-15]           1           1      100.00 
+                                               clk           1           1      100.00 
+                                correct_count[0-5]           1           1      100.00 
+                                  correct_count[6]           0           1       50.00 
+                               correct_count[7-31]           0           0        0.00 
+                                      data_in[0-7]           1           1      100.00 
+                                     data_out[0-8]           1           1      100.00 
+                                 error_count[0-31]           0           0        0.00 
+                                              read           0           1       50.00 
+                                             write           1           0       50.00 
+
+Total Node Count     =        100 
+Toggled Node Count   =         40 
+Untoggled Node Count =         60 
+
+Toggle Coverage      =      41.50% (83 of 200 bins)
+
+
+Total Coverage By Instance (filtered view): 53.43%
+

@@ -1,0 +1,505 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /alu_seq_tb/DUT
+=== Design Unit: work.alu_seq
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         6         6         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /alu_seq_tb/DUT
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File alu.sv
+------------------------------------IF Branch------------------------------------
+    10                                      9961     Count coming in to IF
+    10              1                          2     	if (rst)
+    12              1                       9959     	else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    13                                      9959     Count coming in to CASE
+    14              1                       2488     			ADD: out <= operand1 + operand2;
+    15              1                       2474     			SUB: out <= operand1 - operand2;
+    16              1                       2443     			MULT:out <= operand1 * operand2; 
+    17              1                       2554     			DIV: out <= operand1 / operand2;
+Branch totals: 4 hits of 4 branches = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       6         6         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /alu_seq_tb/DUT --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File alu.sv
+    3                                                module alu_seq(operand1, operand2, clk, rst, opcode, out);
+    4                                                input byte operand1, operand2;
+    5                                                input clk, rst;
+    6                                                input opcode_e opcode;
+    7                                                output byte out;
+    8                                                
+    9               1                       9961     always @(posedge clk) begin
+    10                                               	if (rst)
+    11              1                          2     		out <= 0;
+    12                                               	else begin
+    13                                               		case (opcode)
+    14              1                       2488     			ADD: out <= operand1 + operand2;
+    15              1                       2474     			SUB: out <= operand1 - operand2;
+    16              1                       2443     			MULT:out <= operand1 * operand2; 
+    17              1                       2554     			DIV: out <= operand1 / operand2;
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         56        56         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /alu_seq_tb/DUT --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                               clk           1           1                              100.00 
+                                            opcode               ENUM type       Value       Count 
+                                                                       ADD           1      100.00 
+                                                                       SUB           1      100.00 
+                                                                      MULT           1      100.00 
+                                                                       DIV           1      100.00 
+                                     operand1[7-0]           1           1                              100.00 
+                                     operand2[7-0]           1           1                              100.00 
+                                          out[7-0]           1           1                              100.00 
+                                               rst           1           1                              100.00 
+
+Total Node Count     =         30 
+Toggled Node Count   =         30 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (56 of 56 bins)
+
+=================================================================================
+=== Instance: /alu_seq_tb
+=== Design Unit: work.alu_seq_tb
+=================================================================================
+
+Assertion Coverage:
+    Assertions                       1         1         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/alu_seq_tb/#ublk#110818578#24/immed__25
+                     alu_seq_tb.sv(25)                  0          1
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         9         7         2    77.77%
+
+================================Branch Details================================
+
+Branch Coverage for instance /alu_seq_tb
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File alu_seq_tb.sv
+------------------------------------IF Branch------------------------------------
+    39                                     10002     Count coming in to IF
+    39              1                      10002             if (out==Expected_out)begin
+    42              1                    ***0***             else begin
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    49                                     10002     Count coming in to IF
+    49              1                          2             if (rst)
+    51              1                      10000     	    else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    52                                     10000     Count coming in to CASE
+    53              1                       2497     	    		ADD: Expected_out <= operand1 + operand2;
+    54              1                       2484     	    		SUB: Expected_out <= operand1 - operand2;
+    55              1                       2451     	    		MULT:Expected_out <= operand1 * operand2; 
+    56              1                       2568     	    		DIV: Expected_out <= operand1 / operand2;
+    57              1                    ***0***     	    		default: Expected_out <= 0;
+Branch totals: 4 hits of 5 branches = 80.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       1         0         1     0.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /alu_seq_tb --
+
+  File alu_seq_tb.sv
+----------------Focused Condition View-------------------
+Line       39 Item    1  (out == Expected_out)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+             Input Term   Covered  Reason for no coverage   Hint
+            -----------  --------  -----------------------  --------------
+  (out == Expected_out)         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target               Non-masking condition(s)      
+ ---------  ---------  --------------------     -------------------------     
+  Row   1:    ***0***  (out == Expected_out)_0  -                             
+  Row   2:          1  (out == Expected_out)_1  -                             
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      29        27         2    93.10%
+
+================================Statement Details================================
+
+Statement Coverage for instance /alu_seq_tb --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File alu_seq_tb.sv
+    4                                                module alu_seq_tb;
+    5               1                          1         Transaction obj = new;
+    6                                                
+    7                                                    byte operand1, operand2;
+    8                                                    bit clk, rst;
+    9                                                    opcode_e opcode;
+    10                                                   byte out;
+    11                                                   byte Expected_out;
+    12                                                   int correct_count,error_count;
+    13                                                   initial begin
+    14              1                          1             clk = 0;
+    15              1                          1             forever begin
+    16              1                      20005                  #5 clk = ~clk;
+    16              2                      20004     
+    17              1                      20004                  obj.clk = clk;
+    18                                                       end
+    19                                                   end
+    20                                                   alu_seq DUT(operand1, operand2, clk, rst, opcode, out);
+    21                                               
+    22                                                   initial begin
+    23              1                          1             assert_reset();
+    24              1                      10000             repeat(10000) begin
+    25                                                           assert(obj.randomize());
+    26              1                      10000                 operand1 = obj.operand1;
+    27              1                      10000                 operand2 = obj.operand2;
+    28              1                      10000                 opcode = obj.opcode;
+    29              1                      10000                 check_result();
+    30                                                       end
+    31              1                          1             assert_reset();
+    32              1                          1             $display("Correct = %0d, Errors = %0d", correct_count, error_count);
+    33              1                          1             $stop;
+    34                                                   end
+    35                                               
+    36                                                   task check_result();
+    37              1                      10002             golden_model();
+    38              1                      10002             @(negedge clk);
+    39                                                       if (out==Expected_out)begin
+    40              1                      10002                 correct_count++;
+    41                                                       end
+    42                                                       else begin
+    43              1                    ***0***                 error_count++;
+    44                                                       end
+    45                                                   endtask
+    46                                               
+    47                                                   task golden_model();
+    48              1                      10002             @(posedge clk);
+    49                                                       if (rst)
+    50              1                          2     		    Expected_out <= 0;
+    51                                               	    else begin
+    52                                               	    	case (opcode)
+    53              1                       2497     	    		ADD: Expected_out <= operand1 + operand2;
+    54              1                       2484     	    		SUB: Expected_out <= operand1 - operand2;
+    55              1                       2451     	    		MULT:Expected_out <= operand1 * operand2; 
+    56              1                       2568     	    		DIV: Expected_out <= operand1 / operand2;
+    57              1                    ***0***     	    		default: Expected_out <= 0;
+    58                                               	    	endcase
+    59                                               	    end
+    60                                                   endtask
+    61                                                   task assert_reset();
+    62              1                          2             rst = 1;
+    63              1                          2             check_result();
+    64              1                          2             rst = 0;
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        200        99       101    49.50%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /alu_seq_tb --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                 Expected_out[0-7]           1           1                              100.00 
+                                               clk           1           1                              100.00 
+                               correct_count[0-12]           1           1                              100.00 
+                                 correct_count[13]           0           1                               50.00 
+                              correct_count[14-31]           0           0                                0.00 
+                                 error_count[0-31]           0           0                                0.00 
+                                            opcode               ENUM type       Value       Count 
+                                                                       ADD           1      100.00 
+                                                                       SUB           1      100.00 
+                                                                      MULT           1      100.00 
+                                                                       DIV           1      100.00 
+                                     operand1[0-7]           1           1                              100.00 
+                                     operand2[0-7]           1           1                              100.00 
+                                          out[0-7]           1           1                              100.00 
+                                               rst           1           1                              100.00 
+
+Total Node Count     =        102 
+Toggled Node Count   =         51 
+Untoggled Node Count =         51 
+
+Toggle Coverage      =      49.50% (99 of 200 bins)
+
+=================================================================================
+=== Instance: /alu_seq_pkg
+=== Design Unit: work.alu_seq_pkg
+=================================================================================
+
+Covergroup Coverage:
+    Covergroups                      1        na        na   100.00%
+        Coverpoints/Crosses          4        na        na        na
+            Covergroup Bins         27        27         0   100.00%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /alu_seq_pkg/Transaction/g1                     100.00%        100          -    Covered              
+    covered/total bins:                                    27         27          -                      
+    missing/total bins:                                     0         27          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint opcode_cp                              100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint operand1_cp                            100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint operand2_cp                            100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+    Cross cross_cp                                    100.00%        100          -    Covered              
+        covered/total bins:                                18         18          -                      
+        missing/total bins:                                 0         18          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/alu_seq_pkg::Transaction::g1  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    27         27          -                      
+    missing/total bins:                                     0         27          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint opcode_cp                              100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin add_sub                                      4982          1          -    Covered              
+        bin mult_div                                     5020          1          -    Covered              
+        bin add_then_subt_then_mult_then_div               30          1          -    Covered              
+        default bin others                                  0                     -    ZERO                 
+    Coverpoint operand1_cp                            100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin max_neg                                      3442          1          -    Covered              
+        bin max_pos                                      3074          1          -    Covered              
+        bin zero                                         2728          1          -    Covered              
+        default bin others                                758                     -    Occurred             
+    Coverpoint operand2_cp                            100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin max_neg                                      2962          1          -    Covered              
+        bin max_pos                                      3439          1          -    Covered              
+        bin zero                                         2534          1          -    Covered              
+        default bin others                               1067                     -    Occurred             
+    Cross cross_cp                                    100.00%        100          -    Covered              
+        covered/total bins:                                18         18          -                      
+        missing/total bins:                                 0         18          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <mult_div,zero,zero>                      353          1          -    Covered              
+            bin <add_sub,zero,zero>                       329          1          -    Covered              
+            bin <mult_div,zero,max_pos>                   462          1          -    Covered              
+            bin <mult_div,zero,max_neg>                   416          1          -    Covered              
+            bin <add_sub,zero,max_pos>                    478          1          -    Covered              
+            bin <add_sub,zero,max_neg>                    405          1          -    Covered              
+            bin <mult_div,max_pos,zero>                   353          1          -    Covered              
+            bin <mult_div,max_neg,zero>                   440          1          -    Covered              
+            bin <add_sub,max_pos,zero>                    401          1          -    Covered              
+            bin <add_sub,max_neg,zero>                    461          1          -    Covered              
+            bin <mult_div,max_pos,max_pos>                563          1          -    Covered              
+            bin <mult_div,max_neg,max_pos>                595          1          -    Covered              
+            bin <mult_div,max_pos,max_neg>                461          1          -    Covered              
+            bin <mult_div,max_neg,max_neg>                495          1          -    Covered              
+            bin <add_sub,max_pos,max_pos>                 500          1          -    Covered              
+            bin <add_sub,max_neg,max_pos>                 584          1          -    Covered              
+            bin <add_sub,max_pos,max_neg>                 459          1          -    Covered              
+            bin <add_sub,max_neg,max_neg>                 501          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin bin1                                21                     -    Occurred             
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       1         1         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /alu_seq_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File alu_seq_pkg.sv
+    1                                                package alu_seq_pkg;
+    2                                                    //parameter MAXPOS = 127;
+    3                                                    //parameter MAXNEG = -128;
+    4                                                    typedef enum {MAXPOS = 127, ZERO = 0, MAXNEG = -128}corner_t;
+    5                                                    typedef enum {ADD, SUB, MULT, DIV} opcode_e;
+    6                                                    class Transaction;
+    7                                                        rand opcode_e opcode;
+    8                                                        rand byte operand1;
+    9                                                        rand byte operand2;
+    10                                                       bit clk;
+    11                                               
+    12                                                       constraint corner_cases_c{
+    13                                                           operand1 dist {MAXNEG :/35, [MAXNEG+1 : -1] :/4, ZERO :/27,[1 : MAXPOS-1] :/4, MAXPOS :/30};
+    14                                                           operand2 dist {MAXNEG :/30, [MAXNEG+1 : -1] :/5, ZERO :/25,[1 : MAXPOS-1] :/5, MAXPOS :/35};
+    15                                                       }
+    16                                                       covergroup g1 @(posedge clk);
+    17                                                           opcode_cp : coverpoint opcode {
+    18                                                               bins add_sub = {ADD, SUB};
+    19                                                               bins mult_div = {MULT, DIV};
+    20                                                               bins add_then_subt_then_mult_then_div = (ADD => SUB => MULT => DIV);
+    21                                                               bins others = default;
+    22                                                           }
+    23                                                           operand1_cp : coverpoint operand1{
+    24                                                               bins max_neg = {MAXNEG};
+    25                                                               bins max_pos = {MAXPOS};
+    26                                                               bins zero = {ZERO};
+    27                                                               bins others = default;
+    28                                                           }
+    29                                                           operand2_cp : coverpoint operand2{
+    30                                                               bins max_neg = {MAXNEG};
+    31                                                               bins max_pos = {MAXPOS};
+    32                                                               bins zero = {ZERO};
+    33                                                               bins others = default;
+    34                                                           }
+    35                                                           cross_cp : cross opcode_cp, operand1_cp, operand2_cp{
+    36                                                               option.weight = 5;
+    37                                                               ignore_bins bin1 = binsof(opcode_cp.add_then_subt_then_mult_then_div);
+    38                                                          
+    39                                                           }
+    40                                               
+    41                                                       endgroup
+    42                                               
+    43                                                       function new();
+    44              1                          1                 g1 = new;
+
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /alu_seq_pkg/Transaction/g1                     100.00%        100          -    Covered              
+    covered/total bins:                                    27         27          -                      
+    missing/total bins:                                     0         27          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint opcode_cp                              100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint operand1_cp                            100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint operand2_cp                            100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+    Cross cross_cp                                    100.00%        100          -    Covered              
+        covered/total bins:                                18         18          -                      
+        missing/total bins:                                 0         18          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/alu_seq_pkg::Transaction::g1  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    27         27          -                      
+    missing/total bins:                                     0         27          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint opcode_cp                              100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin add_sub                                      4982          1          -    Covered              
+        bin mult_div                                     5020          1          -    Covered              
+        bin add_then_subt_then_mult_then_div               30          1          -    Covered              
+        default bin others                                  0                     -    ZERO                 
+    Coverpoint operand1_cp                            100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin max_neg                                      3442          1          -    Covered              
+        bin max_pos                                      3074          1          -    Covered              
+        bin zero                                         2728          1          -    Covered              
+        default bin others                                758                     -    Occurred             
+    Coverpoint operand2_cp                            100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin max_neg                                      2962          1          -    Covered              
+        bin max_pos                                      3439          1          -    Covered              
+        bin zero                                         2534          1          -    Covered              
+        default bin others                               1067                     -    Occurred             
+    Cross cross_cp                                    100.00%        100          -    Covered              
+        covered/total bins:                                18         18          -                      
+        missing/total bins:                                 0         18          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <mult_div,zero,zero>                      353          1          -    Covered              
+            bin <add_sub,zero,zero>                       329          1          -    Covered              
+            bin <mult_div,zero,max_pos>                   462          1          -    Covered              
+            bin <mult_div,zero,max_neg>                   416          1          -    Covered              
+            bin <add_sub,zero,max_pos>                    478          1          -    Covered              
+            bin <add_sub,zero,max_neg>                    405          1          -    Covered              
+            bin <mult_div,max_pos,zero>                   353          1          -    Covered              
+            bin <mult_div,max_neg,zero>                   440          1          -    Covered              
+            bin <add_sub,max_pos,zero>                    401          1          -    Covered              
+            bin <add_sub,max_neg,zero>                    461          1          -    Covered              
+            bin <mult_div,max_pos,max_pos>                563          1          -    Covered              
+            bin <mult_div,max_neg,max_pos>                595          1          -    Covered              
+            bin <mult_div,max_pos,max_neg>                461          1          -    Covered              
+            bin <mult_div,max_neg,max_neg>                495          1          -    Covered              
+            bin <add_sub,max_pos,max_pos>                 500          1          -    Covered              
+            bin <add_sub,max_neg,max_pos>                 584          1          -    Covered              
+            bin <add_sub,max_pos,max_neg>                 459          1          -    Covered              
+            bin <add_sub,max_neg,max_neg>                 501          1          -    Covered              
+        Illegal and Ignore Bins:
+            ignore_bin bin1                                21                     -    Occurred             
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/alu_seq_tb/#ublk#110818578#24/immed__25
+                     alu_seq_tb.sv(25)                  0          1
+
+Total Coverage By Instance (filtered view): 73.60%
+

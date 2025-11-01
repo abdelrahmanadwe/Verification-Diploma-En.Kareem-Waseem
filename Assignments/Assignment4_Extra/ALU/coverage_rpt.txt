@@ -1,0 +1,318 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /ALU_4_bit_tb/dut
+=== Design Unit: work.ALU_4_bit
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         6         6         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /ALU_4_bit_tb/dut
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ALU.v
+------------------------------------CASE Branch------------------------------------
+    21                                       992     Count coming in to CASE
+    22              1                        102           	Add:            Alu_out = A + B;
+    23              1                         72           	Sub:            Alu_out = A - B;
+    24              1                        728           	Not_A:          Alu_out = ~A;
+    25              1                         90           	ReductionOR_B:  Alu_out = |B;
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    32                                      1010     Count coming in to IF
+    32              1                         37           if (reset)
+    34              1                        973           else
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       8         8         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /ALU_4_bit_tb/dut --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ALU.v
+    1                                                module ALU_4_bit (
+    2                                                   input  clk,
+    3                                                   input  reset,
+    4                                                   input  [1:0] Opcode,	// The opcode
+    5                                                   input  signed [3:0] A,	// Input data A in 2's complement
+    6                                                   input  signed [3:0] B,	// Input data B in 2's complement
+    7                                                
+    8                                                   output reg signed [4:0] C // ALU output in 2's complement
+    9                                                
+    10                                               	);
+    11                                               
+    12                                                  reg signed [4:0] 	    Alu_out; // ALU output in 2's complement
+    13                                               
+    14                                                  localparam 		    Add	           = 2'b00; // A + B
+    15                                                  localparam 		    Sub	           = 2'b01; // A - B
+    16                                                  localparam 		    Not_A	         = 2'b10; // ~A
+    17                                                  localparam 		    ReductionOR_B  = 2'b11; // |B
+    18                                               
+    19                                                  // Do the operation
+    20              1                        992        always @* begin
+    21                                                     case (Opcode)
+    22              1                        102           	Add:            Alu_out = A + B;
+    23              1                         72           	Sub:            Alu_out = A - B;
+    24              1                        728           	Not_A:          Alu_out = ~A;
+    25              1                         90           	ReductionOR_B:  Alu_out = |B;
+    26                                                       default:  Alu_out = 5'b0;
+    27                                                     endcase
+    28                                                  end // always @ *
+    29                                               
+    30                                                  // Register output C
+    31              1                       1010        always @(posedge clk or posedge reset) begin
+    32                                                     if (reset)
+    33              1                         37     	     C <= 5'b0;
+    34                                                     else
+    35              1                        973     	     C<= Alu_out;
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         44        44         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /ALU_4_bit_tb/dut --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                            A[0-3]           1           1                              100.00 
+                                      Alu_out[4-0]           1           1                              100.00 
+                                            B[0-3]           1           1                              100.00 
+                                            C[4-0]           1           1                              100.00 
+                                       Opcode[0-1]           1           1                              100.00 
+                                               clk           1           1                              100.00 
+                                             reset           1           1                              100.00 
+
+Total Node Count     =         22 
+Toggled Node Count   =         22 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (44 of 44 bins)
+
+=================================================================================
+=== Instance: /ALU_4_bit_tb
+=== Design Unit: work.ALU_4_bit_tb
+=================================================================================
+
+Assertion Coverage:
+    Assertions                       6         6         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/ALU_4_bit_tb/a_out_add
+                     ALU_tb.sv(41)                      0          1
+/ALU_4_bit_tb/a_out_sub
+                     ALU_tb.sv(44)                      0          1
+/ALU_4_bit_tb/a_out_not_A
+                     ALU_tb.sv(47)                      0          1
+/ALU_4_bit_tb/a_out_ReductionOR_B
+                     ALU_tb.sv(50)                      0          1
+/ALU_4_bit_tb/a_reset
+                     ALU_tb.sv(55)                      0          1
+/ALU_4_bit_tb/a_randomize
+                     ALU_tb.sv(64)                      0          1
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         2         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /ALU_4_bit_tb
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ALU_tb.sv
+------------------------------------IF Branch------------------------------------
+    54                                       939     Count coming in to IF
+    54              1                         32             if(reset_tb)begin
+                                             907     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+
+Directive Coverage:
+    Directives                       4         4         0   100.00%
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/ALU_4_bit_tb/c_out_add                  ALU_4_bit_tb Verilog  SVA  ALU_tb.sv(42)    101 Covered   
+/ALU_4_bit_tb/c_out_sub                  ALU_4_bit_tb Verilog  SVA  ALU_tb.sv(45)     71 Covered   
+/ALU_4_bit_tb/c_out_not_A                ALU_4_bit_tb Verilog  SVA  ALU_tb.sv(48)    700 Covered   
+/ALU_4_bit_tb/c_out_ReductionOR_B        ALU_4_bit_tb Verilog  SVA  ALU_tb.sv(51)     90 Covered   
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      17        14         3    82.35%
+
+================================Statement Details================================
+
+Statement Coverage for instance /ALU_4_bit_tb --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ALU_tb.sv
+    3                                                module ALU_4_bit_tb();
+    4                                                
+    5                                                    logic clk_tb,reset_tb;
+    6                                                    Opcode_e Opcode_tb;	
+    7                                                    logic signed [3:0] A_tb, B_tb;	
+    8                                                    logic signed [4:0] C_tb;
+    9                                                
+    10                                                   int error_count,correct_count;
+    11              1                          1         ALU_class ALU_object = new;
+    12                                               
+    13                                                   initial begin
+    14              1                          1             clk_tb = 0;
+    15              1                          1             forever #5 clk_tb = ~clk_tb;
+    15              2                       2001     
+    15              3                       2000     
+    16                                                   end
+    17                                               
+    18                                                   ALU_4_bit dut(.clk(clk_tb),.reset(reset_tb),.Opcode(Opcode_tb),.A(A_tb),.B(B_tb),.C(C_tb));
+    19                                               
+    20                                                   ////////////// assertions /////////////
+    21                                               
+    22                                                   property out_add_p;
+    23                                                       @(posedge clk_tb)  disable iff(reset_tb) (Opcode_tb == Add) |=> C_tb == ($past(A_tb) + $past(B_tb));
+    24                                                   endproperty
+    25                                               
+    26                                                   property out_sub_p;
+    27                                                       @(posedge clk_tb)  disable iff(reset_tb) (Opcode_tb == Sub) |=> C_tb == ($past(A_tb) - $past(B_tb));
+    28                                                   endproperty
+    29                                               
+    30                                                   property out_not_A_p;
+    31                                                       @(posedge clk_tb)  disable iff(reset_tb) (Opcode_tb == Not_A) |=> C_tb == ~($past(A_tb));
+    32                                                   endproperty
+    33                                               
+    34                                               
+    35                                                   property out_ReductionOR_B_p;
+    36                                                       @(posedge clk_tb)  disable iff(reset_tb) (Opcode_tb == ReductionOR_B) |=> C_tb == |($past(B_tb));
+    37                                                   endproperty
+    38                                               
+    39                                               
+    40                                               
+    41                                                   a_out_add : assert property (out_add_p)correct_count++; else error_count++;
+    42                                                   c_out_add : cover  property (out_add_p);
+    43                                               
+    44                                                   a_out_sub : assert property (out_sub_p)correct_count++; else error_count++;
+    45                                                   c_out_sub : cover  property (out_sub_p);
+    46                                               
+    47                                                   a_out_not_A : assert property (out_not_A_p)correct_count++; else error_count++;
+    48                                                   c_out_not_A : cover  property (out_not_A_p);
+    49                                               
+    50                                                   a_out_ReductionOR_B : assert property (out_ReductionOR_B_p)correct_count++; else error_count++;
+    51                                                   c_out_ReductionOR_B : cover  property (out_ReductionOR_B_p);
+    52                                               
+    53              1                        939         always_comb begin
+    54                                                       if(reset_tb)begin
+    55                                                           a_reset : assert final(C_tb == 0);
+    56                                                       end    
+    57                                                   end
+    58                                               
+    59                                               
+    60                                               
+    61                                                   initial begin
+    62                                               
+    63              1                       1000             repeat(1000) begin
+    64                                                           a_randomize : assert(ALU_object.randomize());
+    65              1                       1000                 reset_tb = ALU_object.reset;
+    66              1                       1000                 A_tb = ALU_object.A;
+    67              1                       1000                 B_tb = ALU_object.B;
+    68              1                       1000                 Opcode_tb = ALU_object.Opcode;
+    69              1                       1000                 @(negedge clk_tb);
+    70                                                       end
+    71                                                      
+    72              1                          1             $display("correct_count = %0d,error_count =%0d",correct_count,error_count);
+    73              1                          1             $stop;
+    74                                                  end
+    75                                               
+    76                                                   task assert_reset();
+    77              1                    ***0***             reset_tb = 1;
+    78              1                    ***0***             @(negedge clk_tb);
+    79              1                    ***0***             reset_tb = 0; 
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        162        53       109    32.71%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /ALU_4_bit_tb --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                         A_tb[0-3]           1           1                              100.00 
+                                         B_tb[0-3]           1           1                              100.00 
+                                         C_tb[0-4]           1           1                              100.00 
+                                         Opcode_tb               ENUM type       Value       Count 
+                                                                       Add           1      100.00 
+                                                                       Sub           1      100.00 
+                                                                     Not_A           4      100.00 
+                                                             ReductionOR_B           2      100.00 
+                                            clk_tb           1           1                              100.00 
+                                correct_count[0-8]           1           1                              100.00 
+                                  correct_count[9]           0           1                               50.00 
+                              correct_count[10-31]           0           0                                0.00 
+                                 error_count[0-31]           0           0                                0.00 
+                                          reset_tb           1           1                              100.00 
+
+Total Node Count     =         83 
+Toggled Node Count   =         28 
+Untoggled Node Count =         55 
+
+Toggle Coverage      =      32.71% (53 of 162 bins)
+
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/ALU_4_bit_tb/c_out_add                  ALU_4_bit_tb Verilog  SVA  ALU_tb.sv(42)    101 Covered   
+/ALU_4_bit_tb/c_out_sub                  ALU_4_bit_tb Verilog  SVA  ALU_tb.sv(45)     71 Covered   
+/ALU_4_bit_tb/c_out_not_A                ALU_4_bit_tb Verilog  SVA  ALU_tb.sv(48)    700 Covered   
+/ALU_4_bit_tb/c_out_ReductionOR_B        ALU_4_bit_tb Verilog  SVA  ALU_tb.sv(51)     90 Covered   
+
+TOTAL DIRECTIVE COVERAGE: 100.00%  COVERS: 4
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/ALU_4_bit_tb/a_out_add
+                     ALU_tb.sv(41)                      0          1
+/ALU_4_bit_tb/a_out_sub
+                     ALU_tb.sv(44)                      0          1
+/ALU_4_bit_tb/a_out_not_A
+                     ALU_tb.sv(47)                      0          1
+/ALU_4_bit_tb/a_out_ReductionOR_B
+                     ALU_tb.sv(50)                      0          1
+/ALU_4_bit_tb/a_reset
+                     ALU_tb.sv(55)                      0          1
+/ALU_4_bit_tb/a_randomize
+                     ALU_tb.sv(64)                      0          1
+
+Total Coverage By Instance (filtered view): 87.01%
+

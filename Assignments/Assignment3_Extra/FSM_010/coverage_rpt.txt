@@ -1,0 +1,763 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /FSM_010_tb/DUT
+=== Design Unit: work.FSM_010
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        20        20         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /FSM_010_tb/DUT
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File FSM_010.v
+------------------------------------CASE Branch------------------------------------
+    21                                     10213     Count coming in to CASE
+    22              1                       2384     			IDLE: 
+    27              1                       3614     			ZERO:
+    32              1                       2761     			ONE: 
+    37              1                       1453     			STORE: 
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    23                                      2384     Count coming in to IF
+    23              1                       1061     				if (x)
+    25              1                       1323     				else 
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    28                                      3614     Count coming in to IF
+    28              1                       1717     				if (x)
+    30              1                       1897     				else 
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    33                                      2761     Count coming in to IF
+    33              1                       1630     				if (x)
+    35              1                       1131     				else 
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    38                                      1453     Count coming in to IF
+    38              1                        374     				if (x)
+    40              1                       1079     				else 
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    47                                      7966     Count coming in to IF
+    47              1                        907     		if(rst) begin
+    50              1                       7059     		else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    56                                      6538     Count coming in to IF
+    56              1                        898     		if(rst) begin
+    59              1                       5640     		else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    60                                      5640     Count coming in to IF
+    60              1                       1033     			if (cs == STORE)
+                                            4607     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    65                                      5829     Count coming in to IF
+    65              1                       1079     	assign y = (cs == STORE)? 1:0;
+    65              2                       4750     	assign y = (cs == STORE)? 1:0;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       2         2         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /FSM_010_tb/DUT --
+
+  File FSM_010.v
+----------------Focused Condition View-------------------
+Line       60 Item    1  (cs == 3)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+   (cs == 3)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (cs == 3)_0           -                             
+  Row   2:          1  (cs == 3)_1           -                             
+
+----------------Focused Condition View-------------------
+Line       65 Item    1  (cs == 3)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+   (cs == 3)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (cs == 3)_0           -                             
+  Row   2:          1  (cs == 3)_1           -                             
+
+
+FSM Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    FSM States                       4         4         0   100.00%
+    FSM Transitions                  7         7         0   100.00%
+
+================================FSM Details================================
+
+FSM Coverage for instance /FSM_010_tb/DUT --
+
+FSM_ID: cs
+    Current State Object : cs
+    ----------------------
+    State Value MapInfo :
+    ---------------------
+Line          State Name               Value
+----          ----------               -----
+  22                IDLE                   0
+  27                ZERO                   1
+  32                 ONE                   2
+  37               STORE                   3
+    Covered States :
+    ----------------
+                   State           Hit_count
+                   -----           ---------
+                    IDLE                2120          
+                    ZERO                3137          
+                     ONE                1630          
+                   STORE                1079          
+    Covered Transitions :
+    ---------------------
+Line            Trans_ID           Hit_count          Transition          
+----            --------           ---------          ----------          
+  26                   0                1222          IDLE -> ZERO                  
+  29                   1                1630          ZERO -> ONE                   
+  48                   2                 267          ZERO -> IDLE                  
+  36                   3                1079          ONE -> STORE                  
+  34                   4                 551          ONE -> IDLE                   
+  41                   5                 675          STORE -> ZERO                 
+  39                   6                 404          STORE -> IDLE                 
+
+
+    Summary                       Bins      Hits    Misses  Coverage
+    -------                       ----      ----    ------  --------
+        FSM States                   4         4         0   100.00%
+        FSM Transitions              7         7         0   100.00%
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      16        16         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /FSM_010_tb/DUT --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File FSM_010.v
+    8                                                module FSM_010(clk, rst, x, y, users_count);
+    9                                                	parameter IDLE  = 2'b00;
+    10                                               	parameter ZERO  = 2'b01;
+    11                                               	parameter ONE   = 2'b10;
+    12                                               	parameter STORE = 2'b11; 
+    13                                               
+    14                                               	input clk, rst, x;
+    15                                               	output y;
+    16                                               	output reg [9:0] users_count;
+    17                                               
+    18                                               	reg [1:0] cs, ns;
+    19                                               
+    20              1                      10213     	always @(*) begin
+    21                                               		case (cs)
+    22                                               			IDLE: 
+    23                                               				if (x)
+    24              1                       1061     					ns = IDLE;
+    25                                               				else 
+    26              1                       1323     					ns = ZERO;
+    27                                               			ZERO:
+    28                                               				if (x)
+    29              1                       1717     					ns = ONE;
+    30                                               				else 
+    31              1                       1897     					ns = ZERO;
+    32                                               			ONE: 
+    33                                               				if (x)
+    34              1                       1630     					ns = IDLE;
+    35                                               				else 
+    36              1                       1131     					ns = STORE;
+    37                                               			STORE: 
+    38                                               				if (x)
+    39              1                        374     					ns = IDLE;
+    40                                               				else 
+    41              1                       1079     					ns = ZERO;
+    42                                               			default: 	ns = IDLE;
+    43                                               		endcase
+    44                                               	end
+    45                                               
+    46              1                       7966     	always @(posedge clk or posedge rst) begin
+    47                                               		if(rst) begin
+    48              1                        907     			cs <= IDLE;
+    49                                               		end
+    50                                               		else begin
+    51              1                       7059     			cs <= ns;
+    52                                               		end
+    53                                               	end
+    54                                               
+    55              1                       6538     	always @(posedge clk or posedge rst) begin
+    56                                               		if(rst) begin
+    57              1                        898     			users_count <= 0;
+    58                                               		end
+    59                                               		else begin
+    60                                               			if (cs == STORE)
+    61              1                       1033     				users_count <= users_count + 1;
+    62                                               		end
+    63                                               	end
+    64                                               
+    65              1                       5830     	assign y = (cs == STORE)? 1:0;
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         26        26         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /FSM_010_tb/DUT --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                               clk           1           1                              100.00 
+                                           cs[1-0]           1           1                              100.00 
+                                           ns[1-0]           1           1                              100.00 
+                                               rst           1           1                              100.00 
+                                  users_count[4-0]           1           1                              100.00 
+                                                 x           1           1                              100.00 
+                                                 y           1           1                              100.00 
+
+Total Node Count     =         13 
+Toggled Node Count   =         13 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (26 of 26 bins)
+
+=================================================================================
+=== Instance: /FSM_010_tb/GM
+=== Design Unit: work.FSM_010_golden_model
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        21        21         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /FSM_010_tb/GM
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File FSM_010_golden_model.sv
+------------------------------------CASE Branch------------------------------------
+    11                                     10213     Count coming in to CASE
+    12              1                       2384     			IDLE: 
+    17              1                       3614     			ZERO:
+    22              1                       2761     			ONE: 
+    27              1                       1453     			STORE: 
+    32              1                          1     			default: 	ns = IDLE;
+Branch totals: 5 hits of 5 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    13                                      2384     Count coming in to IF
+    13              1                       1061     				if (x)
+    15              1                       1323     				else 
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    18                                      3614     Count coming in to IF
+    18              1                       1717     				if (x)
+    20              1                       1897     				else 
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    23                                      2761     Count coming in to IF
+    23              1                       1630     				if (x)
+    25              1                       1131     				else 
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    28                                      1453     Count coming in to IF
+    28              1                        374     				if (x)
+    30              1                       1079     				else 
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    36                                      5829     Count coming in to IF
+    36              1                       1079     	assign y = (cs == STORE)? 1:0;
+    36              2                       4750     	assign y = (cs == STORE)? 1:0;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    38                                      7966     Count coming in to IF
+    38              1                        907     		if(rst) begin
+    41              1                       7059     		else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    47                                      6538     Count coming in to IF
+    47              1                        898     		if(rst) begin
+    50              1                       5640     		else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    51                                      5640     Count coming in to IF
+    51              1                       1033     			if (cs == STORE)
+                                            4607     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       2         2         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /FSM_010_tb/GM --
+
+  File FSM_010_golden_model.sv
+----------------Focused Condition View-------------------
+Line       36 Item    1  (cs == STORE)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+     Input Term   Covered  Reason for no coverage   Hint
+    -----------  --------  -----------------------  --------------
+  (cs == STORE)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (cs == STORE)_0       -                             
+  Row   2:          1  (cs == STORE)_1       -                             
+
+----------------Focused Condition View-------------------
+Line       51 Item    1  (cs == STORE)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+     Input Term   Covered  Reason for no coverage   Hint
+    -----------  --------  -----------------------  --------------
+  (cs == STORE)         Y
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (cs == STORE)_0       -                             
+  Row   2:          1  (cs == STORE)_1       -                             
+
+
+FSM Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    FSM States                       4         4         0   100.00%
+    FSM Transitions                  7         7         0   100.00%
+
+================================FSM Details================================
+
+FSM Coverage for instance /FSM_010_tb/GM --
+
+FSM_ID: cs
+    Current State Object : cs
+    ----------------------
+    State Value MapInfo :
+    ---------------------
+Line          State Name               Value
+----          ----------               -----
+  12                IDLE                   0
+  17                ZERO                   1
+  22                 ONE                   2
+  27               STORE                   3
+    Covered States :
+    ----------------
+                   State           Hit_count
+                   -----           ---------
+                    IDLE                2120          
+                    ZERO                3137          
+                     ONE                1630          
+                   STORE                1079          
+    Covered Transitions :
+    ---------------------
+Line            Trans_ID           Hit_count          Transition          
+----            --------           ---------          ----------          
+  16                   0                1222          IDLE -> ZERO                  
+  19                   1                1630          ZERO -> ONE                   
+  39                   2                 267          ZERO -> IDLE                  
+  26                   3                1079          ONE -> STORE                  
+  24                   4                 551          ONE -> IDLE                   
+  31                   5                 675          STORE -> ZERO                 
+  29                   6                 404          STORE -> IDLE                 
+
+
+    Summary                       Bins      Hits    Misses  Coverage
+    -------                       ----      ----    ------  --------
+        FSM States                   4         4         0   100.00%
+        FSM Transitions              7         7         0   100.00%
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      17        17         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /FSM_010_tb/GM --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File FSM_010_golden_model.sv
+    3                                                module FSM_010_golden_model(clk, rst, x, y, users_count);
+    4                                                	input clk, rst, x;
+    5                                                	output logic y;
+    6                                                	output logic [9:0] users_count;
+    7                                                
+    8                                                	state_e cs, ns;
+    9                                                
+    10              1                      10213     	always @(*) begin
+    11                                               		case (cs)
+    12                                               			IDLE: 
+    13                                               				if (x)
+    14              1                       1061     					ns = IDLE;
+    15                                               				else 
+    16              1                       1323     					ns = ZERO;
+    17                                               			ZERO:
+    18                                               				if (x)
+    19              1                       1717     					ns = ONE;
+    20                                               				else 
+    21              1                       1897     					ns = ZERO;
+    22                                               			ONE: 
+    23                                               				if (x)
+    24              1                       1630     					ns = IDLE;
+    25                                               				else 
+    26              1                       1131     					ns = STORE;
+    27                                               			STORE: 
+    28                                               				if (x)
+    29              1                        374     					ns = IDLE;
+    30                                               				else 
+    31              1                       1079     					ns = ZERO;
+    32              1                          1     			default: 	ns = IDLE;
+    33                                               		endcase
+    34                                               	end
+    35                                               
+    36              1                       5830     	assign y = (cs == STORE)? 1:0;
+    37              1                       7966     	always @(posedge clk or posedge rst) begin
+    38                                               		if(rst) begin
+    39              1                        907     			cs <= IDLE;
+    40                                               		end
+    41                                               		else begin
+    42              1                       7059     			cs <= ns;
+    43                                               		end
+    44                                               	end
+    45                                               
+    46              1                       6538     	always @(posedge clk or posedge rst) begin
+    47                                               		if(rst) begin
+    48              1                        898     			users_count <= 0;
+    49                                               		end
+    50                                               		else begin
+    51                                               			if (cs == STORE)
+    52              1                       1033     				users_count <= users_count + 1;
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         36        26        10    72.22%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /FSM_010_tb/GM --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                               clk           1           1                              100.00 
+                                                cs               ENUM type       Value       Count 
+                                                                      IDLE           1      100.00 
+                                                                      ZERO           1      100.00 
+                                                                       ONE           1      100.00 
+                                                                     STORE           1      100.00 
+                                                ns               ENUM type       Value       Count 
+                                                                      IDLE           3      100.00 
+                                                                      ZERO           1      100.00 
+                                                                       ONE           1      100.00 
+                                                                     STORE           1      100.00 
+                                               rst           1           1                              100.00 
+                                  users_count[9-5]           0           0                                0.00 
+                                  users_count[4-0]           1           1                              100.00 
+                                                 x           1           1                              100.00 
+                                                 y           1           1                              100.00 
+
+Total Node Count     =         22 
+Toggled Node Count   =         17 
+Untoggled Node Count =          5 
+
+Toggle Coverage      =      72.22% (26 of 36 bins)
+
+=================================================================================
+=== Instance: /FSM_010_tb
+=== Design Unit: work.FSM_010_tb
+=================================================================================
+
+Assertion Coverage:
+    Assertions                       1         1         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/FSM_010_tb/#ublk#36765330#29/immed__30
+                     FSM_010_tb.sv(30)                  0          1
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         1         1    50.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /FSM_010_tb
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File FSM_010_tb.sv
+------------------------------------IF Branch------------------------------------
+    42                                     10001     Count coming in to IF
+    42              1                      10001             if ((Expected_output == y) && (Expected_users_count == Expected_users_count)) begin
+    45              1                    ***0***             else begin
+Branch totals: 1 hit of 2 branches = 50.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       2         0         2     0.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /FSM_010_tb --
+
+  File FSM_010_tb.sv
+----------------Focused Condition View-------------------
+Line       42 Item    1  ((Expected_output == y) && (Expected_users_count == Expected_users_count))
+Condition totals: 0 of 2 input terms covered = 0.00%
+
+                                      Input Term   Covered  Reason for no coverage   Hint
+                                     -----------  --------  -----------------------  --------------
+                          (Expected_output == y)         N  '_0' not hit             Hit '_0'
+  (Expected_users_count == Expected_users_count)         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target                                        Non-masking condition(s)      
+ ---------  ---------  --------------------                              -------------------------     
+  Row   1:    ***0***  (Expected_output == y)_0                          -                             
+  Row   2:          1  (Expected_output == y)_1                          (Expected_users_count == Expected_users_count)
+  Row   3:    ***0***  (Expected_users_count == Expected_users_count)_0  (Expected_output == y)        
+  Row   4:          1  (Expected_users_count == Expected_users_count)_1  (Expected_output == y)        
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      21        19         2    90.47%
+
+================================Statement Details================================
+
+Statement Coverage for instance /FSM_010_tb --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File FSM_010_tb.sv
+    3                                                module FSM_010_tb;
+    4                                                    logic clk, rst, x;
+    5                                                	logic y;
+    6                                                	logic  [9:0] users_count;
+    7                                                
+    8                                                    logic Expected_output;
+    9                                                    logic [9:0] Expected_users_count ;
+    10                                                   
+    11                                                   int error_count,correct_count;
+    12                                               
+    13              1                          1         fsm_transaction fsm_object = new;
+    14                                               
+    15                                                   FSM_010 DUT(clk, rst, x, y, users_count);
+    16                                                   FSM_010_golden_model GM(clk, rst, x, Expected_output, Expected_users_count);
+    17                                                   
+    18                                                   initial begin
+    19              1                          1             clk = 0;
+    20              1                          1             forever begin
+    21              1                      20003                #5 clk = ~clk;
+    21              2                      20002     
+    22              1                      20002                fsm_object.clk = clk;
+    23                                                       end
+    24                                                   end
+    25                                               
+    26                                                   initial begin
+    27              1                          1             x = 0;
+    28              1                          1             assert_reset();
+    29              1                      10000             repeat(10000)begin
+    30                                                           assert(fsm_object.randomize());
+    31              1                      10000                 rst = fsm_object.rst;
+    32              1                      10000                 x = fsm_object.x;
+    33              1                      10000                 check_result();
+    34                                                       end
+    35                                               
+    36              1                          1             $display("correct_count = %0d,error_count =%0d",correct_count,error_count);
+    37              1                          1             $stop;
+    38                                                   end
+    39                                               
+    40                                                   task check_result();
+    41              1                      10001             @(negedge clk);
+    42                                                       if ((Expected_output == y) && (Expected_users_count == Expected_users_count)) begin
+    43              1                      10001                correct_count++;
+    44                                                       end
+    45                                                       else begin
+    46              1                    ***0***                error_count++;
+    47              1                    ***0***                $display("there is an error @time %0t @trail %0d", $time, (error_count + correct_count));
+    48                                                       end
+    49                                                   endtask
+    50                                                   task assert_reset();
+    51              1                          1             rst = 1;
+    52              1                          1             check_result();
+    53              1                          1             rst = 0;
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        178        57       121    32.02%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /FSM_010_tb --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                   Expected_output           1           1                              100.00 
+                         Expected_users_count[0-4]           1           1                              100.00 
+                         Expected_users_count[5-9]           0           0                                0.00 
+                                               clk           1           1                              100.00 
+                               correct_count[0-12]           1           1                              100.00 
+                                 correct_count[13]           0           1                               50.00 
+                              correct_count[14-31]           0           0                                0.00 
+                                 error_count[0-31]           0           0                                0.00 
+                                               rst           1           1                              100.00 
+                                  users_count[0-4]           1           1                              100.00 
+                                  users_count[5-9]           0           0                                0.00 
+                                                 x           1           1                              100.00 
+                                                 y           1           1                              100.00 
+
+Total Node Count     =         89 
+Toggled Node Count   =         28 
+Untoggled Node Count =         61 
+
+Toggle Coverage      =      32.02% (57 of 178 bins)
+
+=================================================================================
+=== Instance: /FSM_package
+=== Design Unit: work.FSM_package
+=================================================================================
+
+Covergroup Coverage:
+    Covergroups                      1        na        na   100.00%
+        Coverpoints/Crosses          1        na        na        na
+            Covergroup Bins          1         1         0   100.00%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /FSM_package/fsm_transaction/Cvrg               100.00%        100          -    Covered              
+    covered/total bins:                                     1          1          -                      
+    missing/total bins:                                     0          1          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint required_pattern_cp                    100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/FSM_package::fsm_transaction::Cvrg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     1          1          -                      
+    missing/total bins:                                     0          1          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint required_pattern_cp                    100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin trn_010                                      1516          1          -    Covered              
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       1         1         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /FSM_package --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File FSM_010_package.sv
+    1                                                package FSM_package;
+    2                                                
+    3                                                    typedef enum logic [1:0] {IDLE, ZERO, ONE, STORE}state_e;
+    4                                                    class fsm_transaction;
+    5                                                        rand logic x,rst;
+    6                                                        bit clk;
+    7                                                        constraint reset{
+    8                                                            rst dist { 0 :/ 95, 1 :/ 5};
+    9                                                        }
+    10                                                       constraint X_constraint{
+    11                                                           x dist { 0 :/ 67, 1 :/ 33};
+    12                                                       }
+    13                                                       covergroup Cvrg @(posedge clk);
+    14                                                           required_pattern_cp : coverpoint x{
+    15                                                               bins trn_010 = ( 0 => 1 => 0);
+    16                                                           }
+    17                                                       endgroup
+    18                                                       function new();
+    19              1                          1                 Cvrg = new;
+
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /FSM_package/fsm_transaction/Cvrg               100.00%        100          -    Covered              
+    covered/total bins:                                     1          1          -                      
+    missing/total bins:                                     0          1          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint required_pattern_cp                    100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/FSM_package::fsm_transaction::Cvrg  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                     1          1          -                      
+    missing/total bins:                                     0          1          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint required_pattern_cp                    100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin trn_010                                      1516          1          -    Covered              
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/FSM_010_tb/#ublk#36765330#29/immed__30
+                     FSM_010_tb.sv(30)                  0          1
+
+Total Coverage By Instance (filtered view): 88.26%
+

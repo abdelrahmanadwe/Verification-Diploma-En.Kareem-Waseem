@@ -1,0 +1,206 @@
+{D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/shared_pkg.sv} {1 {vlog -work work -vopt -sv -stats=none {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/shared_pkg.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling package shared_pkg
+
+Top level modules:
+	--none--
+
+} {} {}} {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_coverage.sv} {2 {vlog -work work -vopt -sv -stats=none {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_coverage.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling package alsu_coverage_pkg
+-- Importing package shared_pkg
+-- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
+-- Importing package alsu_seq_item_pkg
+** Note: (vlog-2286) D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_coverage.sv(6): Using implicit +incdir+C:/questasim64_2021.1/uvm-1.1d/../verilog_src/uvm-1.1d/src from import uvm_pkg
+** Warning: D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_coverage.sv(66): (vlog-13203) option.cross_auto_bin_max = 0 setting is non-LRM compliant. No auto cross bins will be generated.
+** Warning: D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_coverage.sv(95): (vlog-13203) option.cross_auto_bin_max = 0 setting is non-LRM compliant. No auto cross bins will be generated.
+** Warning: D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_coverage.sv(100): (vlog-13203) option.cross_auto_bin_max = 0 setting is non-LRM compliant. No auto cross bins will be generated.
+** Warning: D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_coverage.sv(108): (vlog-13203) option.cross_auto_bin_max = 0 setting is non-LRM compliant. No auto cross bins will be generated.
+** Warning: D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_coverage.sv(113): (vlog-13203) option.cross_auto_bin_max = 0 setting is non-LRM compliant. No auto cross bins will be generated.
+** Warning: D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_coverage.sv(123): (vlog-13203) option.cross_auto_bin_max = 0 setting is non-LRM compliant. No auto cross bins will be generated.
+** Warning: D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_coverage.sv(133): (vlog-13203) option.cross_auto_bin_max = 0 setting is non-LRM compliant. No auto cross bins will be generated.
+
+Top level modules:
+	--none--
+
+} {} {}} {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_driver.sv} {1 {vlog -work work -vopt -sv -stats=none {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_driver.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling package alsu_driver_pkg
+-- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
+** Note: (vlog-2286) D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_driver.sv(4): Using implicit +incdir+C:/questasim64_2021.1/uvm-1.1d/../verilog_src/uvm-1.1d/src from import uvm_pkg
+-- Importing package alsu_seq_item_pkg
+-- Importing package shared_pkg
+
+Top level modules:
+	--none--
+
+} {} {}} {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_if.sv} {2 {vlog -work work -vopt -sv -stats=none {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_if.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+** Warning: D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_if.sv(2): (vlog-13233) Design unit "alsu_if_sv_unit" already exists and will be overwritten. Overwriting SystemVerilog $unit with different source files.
+-- Compiling package alsu_if_sv_unit
+-- Importing package shared_pkg
+-- Compiling interface alsu_if
+
+Top level modules:
+	--none--
+
+} {} {}} {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_seq_item.sv} {1 {vlog -work work -vopt -sv -stats=none {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_seq_item.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling package alsu_seq_item_pkg
+-- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
+** Note: (vlog-2286) D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_seq_item.sv(4): Using implicit +incdir+C:/questasim64_2021.1/uvm-1.1d/../verilog_src/uvm-1.1d/src from import uvm_pkg
+-- Importing package shared_pkg
+
+Top level modules:
+	--none--
+
+} {} {}} {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_sequence.sv} {1 {vlog -work work -vopt -sv -stats=none {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_sequence.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling package alsu_sequence_pkg
+-- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
+** Note: (vlog-2286) D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_sequence.sv(4): Using implicit +incdir+C:/questasim64_2021.1/uvm-1.1d/../verilog_src/uvm-1.1d/src from import uvm_pkg
+-- Importing package alsu_seq_item_pkg
+-- Importing package shared_pkg
+
+Top level modules:
+	--none--
+
+} {} {}} {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_sva.sv} {1 {vlog -work work -vopt -sv -stats=none {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_sva.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling package alsu_sva_sv_unit
+-- Importing package shared_pkg
+-- Compiling module alsu_sva
+
+Top level modules:
+	alsu_sva
+
+} {} {}} {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_sequencer.sv} {1 {vlog -work work -vopt -sv -stats=none {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_sequencer.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling package alsu_sequencer_pkg
+-- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
+** Note: (vlog-2286) D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_sequencer.sv(4): Using implicit +incdir+C:/questasim64_2021.1/uvm-1.1d/../verilog_src/uvm-1.1d/src from import uvm_pkg
+-- Importing package alsu_seq_item_pkg
+-- Importing package shared_pkg
+
+Top level modules:
+	--none--
+
+} {} {}} {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_scoreboard.sv} {1 {vlog -work work -vopt -sv -stats=none {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_scoreboard.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling package alsu_scoreboard_pkg
+-- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
+** Note: (vlog-2286) D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_scoreboard.sv(5): Using implicit +incdir+C:/questasim64_2021.1/uvm-1.1d/../verilog_src/uvm-1.1d/src from import uvm_pkg
+-- Importing package alsu_config_obj_pkg
+-- Importing package alsu_seq_item_pkg
+-- Importing package shared_pkg
+
+Top level modules:
+	--none--
+
+} {} {}} {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_agent.sv} {1 {vlog -work work -vopt -sv -stats=none {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_agent.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling package alsu_agent_pkg
+-- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
+** Note: (vlog-2286) D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_agent.sv(4): Using implicit +incdir+C:/questasim64_2021.1/uvm-1.1d/../verilog_src/uvm-1.1d/src from import uvm_pkg
+-- Importing package alsu_driver_pkg
+-- Importing package alsu_seq_item_pkg
+-- Importing package shared_pkg
+-- Importing package alsu_monitor_pkg
+-- Importing package alsu_sequencer_pkg
+-- Importing package alsu_config_obj_pkg
+
+Top level modules:
+	--none--
+
+} {} {}} {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_monitor.sv} {1 {vlog -work work -vopt -sv -stats=none {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_monitor.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling package alsu_monitor_pkg
+-- Importing package shared_pkg
+-- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
+-- Importing package alsu_seq_item_pkg
+** Note: (vlog-2286) D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_monitor.sv(6): Using implicit +incdir+C:/questasim64_2021.1/uvm-1.1d/../verilog_src/uvm-1.1d/src from import uvm_pkg
+
+Top level modules:
+	--none--
+
+} {} {}} {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_test.sv} {1 {vlog -work work -vopt -sv -stats=none {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_test.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling package alsu_test_pkg
+-- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
+** Note: (vlog-2286) D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_test.sv(4): Using implicit +incdir+C:/questasim64_2021.1/uvm-1.1d/../verilog_src/uvm-1.1d/src from import uvm_pkg
+-- Importing package alsu_env_pkg
+-- Importing package alsu_agent_pkg
+-- Importing package alsu_driver_pkg
+-- Importing package alsu_seq_item_pkg
+-- Importing package shared_pkg
+-- Importing package alsu_monitor_pkg
+-- Importing package alsu_sequencer_pkg
+-- Importing package alsu_config_obj_pkg
+-- Importing package alsu_scoreboard_pkg
+-- Importing package alsu_coverage_pkg
+-- Importing package alsu_sequence_pkg
+
+Top level modules:
+	--none--
+
+} {} {}} {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_config_obj.sv} {1 {vlog -work work -vopt -sv -stats=none {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_config_obj.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling package alsu_config_obj_pkg
+-- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
+** Note: (vlog-2286) D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_config_obj.sv(4): Using implicit +incdir+C:/questasim64_2021.1/uvm-1.1d/../verilog_src/uvm-1.1d/src from import uvm_pkg
+
+Top level modules:
+	--none--
+
+} {} {}} {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu.sv} {0 {vlog -work work -vopt -sv -stats=none {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+** Error: D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu.sv(111): (vlog-2730) Undefined variable: 'out'.
+
+} {3.0 4.0} {}} {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_golden_model.sv} {1 {vlog -work work -vopt -sv -stats=none {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_golden_model.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling module ALSU_golden_model
+
+Top level modules:
+	ALSU_golden_model
+
+} {} {}} {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_env.sv} {1 {vlog -work work -vopt -sv -stats=none {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_env.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling package alsu_env_pkg
+-- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
+** Note: (vlog-2286) D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_env.sv(4): Using implicit +incdir+C:/questasim64_2021.1/uvm-1.1d/../verilog_src/uvm-1.1d/src from import uvm_pkg
+-- Importing package alsu_agent_pkg
+-- Importing package alsu_driver_pkg
+-- Importing package alsu_seq_item_pkg
+-- Importing package shared_pkg
+-- Importing package alsu_monitor_pkg
+-- Importing package alsu_sequencer_pkg
+-- Importing package alsu_config_obj_pkg
+-- Importing package alsu_scoreboard_pkg
+-- Importing package alsu_coverage_pkg
+
+Top level modules:
+	--none--
+
+} {} {}} {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_top.sv} {1 {vlog -work work -vopt -sv -stats=none {D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_top.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+** Note: (vlog-2286) D:/Verification Diploma En.Kareem Waseem/Assignments/Assignment6/ALSU_full_UVM_enviroment/alsu_top.sv(2): Using implicit +incdir+C:/questasim64_2021.1/uvm-1.1d/../verilog_src/uvm-1.1d/src from import uvm_pkg
+-- Compiling package alsu_top_sv_unit
+-- Importing package mtiUvm.uvm_pkg (uvm-1.1d Built-in)
+-- Importing package alsu_test_pkg
+-- Importing package alsu_env_pkg
+-- Importing package alsu_agent_pkg
+-- Importing package alsu_driver_pkg
+-- Importing package alsu_seq_item_pkg
+-- Importing package shared_pkg
+-- Importing package alsu_monitor_pkg
+-- Importing package alsu_sequencer_pkg
+-- Importing package alsu_config_obj_pkg
+-- Importing package alsu_scoreboard_pkg
+-- Importing package alsu_coverage_pkg
+-- Importing package alsu_sequence_pkg
+-- Compiling module alsu_top
+
+Top level modules:
+	alsu_top
+
+} {} {}}

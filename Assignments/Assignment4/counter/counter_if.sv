@@ -1,0 +1,26 @@
+interface counter_if(input bit clk);
+    parameter WIDTH = 4;
+    logic rst_n;
+    logic load_n;
+    logic up_down;
+    logic ce;
+    logic [WIDTH-1:0] data_load;
+    logic [WIDTH-1:0] count_out;
+    logic  max_count;
+    logic  zero;
+
+    modport DUT(
+        input clk, rst_n, load_n, up_down, ce,
+        input data_load,
+        output count_out,
+        output max_count, zero
+    );
+
+    modport TEST(
+        input clk, output rst_n, load_n, up_down, ce,
+        output data_load,
+        input count_out,
+        input max_count, zero
+    );
+
+endinterface

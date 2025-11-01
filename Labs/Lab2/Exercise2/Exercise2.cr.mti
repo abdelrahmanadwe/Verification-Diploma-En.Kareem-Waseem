@@ -1,0 +1,17 @@
+{D:/Verification Diploma En.Kareem Waseem/Labs/Lab2/Exercise2/Exercise2_module.sv} {1 {vlog -work work -vopt -sv -stats=none {D:/Verification Diploma En.Kareem Waseem/Labs/Lab2/Exercise2/Exercise2_module.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling package Exercise2_module_sv_unit
+-- Importing package class_pkg
+-- Compiling module exe2
+
+Top level modules:
+	exe2
+
+} {} {}} {D:/Verification Diploma En.Kareem Waseem/Labs/Lab2/Exercise2/Class_pkg.sv} {1 {vlog -work work -vopt -sv -stats=none {D:/Verification Diploma En.Kareem Waseem/Labs/Lab2/Exercise2/Class_pkg.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling package class_pkg
+
+Top level modules:
+	--none--
+
+} {} {}}

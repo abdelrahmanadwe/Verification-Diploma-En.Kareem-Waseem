@@ -1,0 +1,18 @@
+{D:/Verification Diploma En.Kareem Waseem/Labs/Lab3/Exercise1/image.sv} {2 {vlog -work work -vopt -sv -stats=none {D:/Verification Diploma En.Kareem Waseem/Labs/Lab3/Exercise1/image.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling package image_sv_unit
+-- Importing package my_pkg
+-- Compiling module image
+** Warning: D:/Verification Diploma En.Kareem Waseem/Labs/Lab3/Exercise1/image.sv(7): (vlog-2240) Treating stand-alone use of function 'randomize' as an implicit VOID cast.
+
+Top level modules:
+	image
+
+} {} {}} {D:/Verification Diploma En.Kareem Waseem/Labs/Lab3/Exercise1/my_package.sv} {1 {vlog -work work -vopt -sv -stats=none {D:/Verification Diploma En.Kareem Waseem/Labs/Lab3/Exercise1/my_package.sv}
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+-- Compiling package my_pkg
+
+Top level modules:
+	--none--
+
+} {} {}}

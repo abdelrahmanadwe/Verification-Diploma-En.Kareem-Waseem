@@ -1,0 +1,684 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /counter_top/counterif
+=== Design Unit: work.counter_if
+=================================================================================
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         30        30         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /counter_top/counterif --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                                ce           1           1      100.00 
+                                               clk           1           1      100.00 
+                                    count_out[3-0]           1           1      100.00 
+                                    data_load[3-0]           1           1      100.00 
+                                            load_n           1           1      100.00 
+                                         max_count           1           1      100.00 
+                                             rst_n           1           1      100.00 
+                                           up_down           1           1      100.00 
+                                              zero           1           1      100.00 
+
+Total Node Count     =         15 
+Toggled Node Count   =         15 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (30 of 30 bins)
+
+=================================================================================
+=== Instance: /counter_top/test
+=== Design Unit: work.counter_tb
+=================================================================================
+
+Assertion Coverage:
+    Assertions                       1         1         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/counter_top/test/#anonblk#95084642#14#4#/#ublk#95084642#14/immed__15
+                     counter_tb.sv(15)                  0          1
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      18        18         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /counter_top/test --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File counter_tb.sv
+    3                                                module counter_tb(counter_if.TEST counterif);
+    4                                                
+    5                                                
+    6               1                          1         counter_class counter_object = new;
+    7                                                
+    8               1                      20003         always_comb begin
+    9               1                      20003             counter_object.clk = counterif.clk;
+    10                                                   end
+    11                                               
+    12                                                   initial begin
+    13              1                          1             assert_reset();
+    14              1                          1             for (int i=0; i<10000; ++i) begin
+    14              2                      10000     
+    15                                                           assert(counter_object.randomize());
+    16              1                      10000                 counterif.rst_n  = counter_object.rst_n;
+    17              1                      10000                 counterif.load_n = counter_object.load_n;
+    18              1                      10000                 counterif.up_down = counter_object.up_down;
+    19              1                      10000                 counterif.ce = counter_object.ce;
+    20              1                      10000                 counterif.data_load = counter_object.data_load;
+    21              1                      10000                 @(negedge counterif.clk);
+    22                                                       end
+    23              1                          1             $stop;
+    24                                                   end
+    25                                                   task assert_reset();
+    26              1                          1             counterif.rst_n=0;   
+    27              1                          1             @(negedge counterif.clk);
+    28              1                          1             counterif.rst_n=1;
+    29                                                   endtask
+    30                                               
+    31              1                       8677         always_comb begin
+    32              1                       8677             counter_object.count_out = counterif.count_out;
+
+
+=================================================================================
+=== Instance: /counter_top/dut/counter_sva_bind
+=== Design Unit: work.counter_sva
+=================================================================================
+
+Assertion Coverage:
+    Assertions                       7         7         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/counter_top/dut/counter_sva_bind/a_load
+                     counter_sva.sv(29)                 0          1
+/counter_top/dut/counter_sva_bind/a_stable
+                     counter_sva.sv(32)                 0          1
+/counter_top/dut/counter_sva_bind/a_increment
+                     counter_sva.sv(35)                 0          1
+/counter_top/dut/counter_sva_bind/a_decrement
+                     counter_sva.sv(38)                 0          1
+/counter_top/dut/counter_sva_bind/a_max
+                     counter_sva.sv(41)                 0          1
+/counter_top/dut/counter_sva_bind/a_zero
+                     counter_sva.sv(44)                 0          1
+/counter_top/dut/counter_sva_bind/a_reset
+                     counter_sva.sv(49)                 0          1
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         2         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /counter_top/dut/counter_sva_bind
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File counter_sva.sv
+------------------------------------IF Branch------------------------------------
+    48                                      9588     Count coming in to IF
+    48              1                        886             if(!counterif.rst_n)begin
+                                            8702     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+
+Directive Coverage:
+    Directives                       6         6         0   100.00%
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/counter_top/dut/counter_sva_bind/c_load counter_sva Verilog  SVA  counter_sva.sv(30)
+                                                                              6326 Covered   
+/counter_top/dut/counter_sva_bind/c_stable 
+                                         counter_sva Verilog  SVA  counter_sva.sv(33)
+                                                                               803 Covered   
+/counter_top/dut/counter_sva_bind/c_increment 
+                                         counter_sva Verilog  SVA  counter_sva.sv(36)
+                                                                               952 Covered   
+/counter_top/dut/counter_sva_bind/c_decrement 
+                                         counter_sva Verilog  SVA  counter_sva.sv(39)
+                                                                               977 Covered   
+/counter_top/dut/counter_sva_bind/c_max  counter_sva Verilog  SVA  counter_sva.sv(42)
+                                                                               605 Covered   
+/counter_top/dut/counter_sva_bind/c_zero counter_sva Verilog  SVA  counter_sva.sv(45)
+                                                                              1575 Covered   
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       1         1         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /counter_top/dut/counter_sva_bind --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File counter_sva.sv
+    1                                                module counter_sva(counter_if.DUT counterif);
+    2                                                
+    3                                                    property p_load;
+    4                                                        @(posedge counterif.clk) disable iff(!counterif.rst_n) 
+    5                                                            !counterif.load_n |=> counterif.count_out == $past(counterif.data_load);
+    6                                                    endproperty
+    7                                                    property p_stable;
+    8                                                        @(posedge counterif.clk) disable iff(!counterif.rst_n) 
+    9                                                            (counterif.load_n & !counterif.ce) |=> $stable(counterif.count_out);
+    10                                                   endproperty
+    11                                                   property p_increment;
+    12                                                       @(posedge counterif.clk) disable iff(!counterif.rst_n) 
+    13                                                           (counterif.load_n & counterif.ce & counterif.up_down) |=> counterif.count_out == $past(counterif.count_out) + 1'b1;
+    14                                                   endproperty
+    15                                                   property p_decrement;
+    16                                                       @(posedge counterif.clk) disable iff(!counterif.rst_n) 
+    17                                                           (counterif.load_n & counterif.ce & !counterif.up_down) |=> counterif.count_out == $past(counterif.count_out) - 1'b1;
+    18                                                   endproperty
+    19                                                   property p_max;
+    20                                                       @(posedge counterif.clk)
+    21                                                           counterif.count_out == 4'hf |-> counterif.max_count;
+    22                                                   endproperty
+    23                                                   property p_zero;
+    24                                                       @(posedge counterif.clk)
+    25                                                           counterif.count_out == 4'h0 |-> counterif.zero;
+    26                                                   endproperty
+    27                                               
+    28                                               
+    29                                                   a_load : assert property (p_load);
+    30                                                   c_load : cover property (p_load);
+    31                                               
+    32                                                   a_stable : assert property (p_stable);
+    33                                                   c_stable : cover property (p_stable);
+    34                                               
+    35                                                   a_increment : assert property (p_increment);
+    36                                                   c_increment : cover property (p_increment);
+    37                                                   
+    38                                                   a_decrement : assert property (p_decrement);
+    39                                                   c_decrement : cover property (p_decrement);
+    40                                               
+    41                                                   a_max : assert property (p_max);
+    42                                                   c_max : cover property (p_max);
+    43                                               
+    44                                                   a_zero : assert property (p_zero);
+    45                                                   c_zero : cover property (p_zero);
+    46                                               
+    47              1                       9588         always_comb begin
+
+
+=================================================================================
+=== Instance: /counter_top/dut
+=== Design Unit: work.counter
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        10        10         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /counter_top/dut
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File counter.sv
+------------------------------------IF Branch------------------------------------
+    5                                      10457     Count coming in to IF
+    5               1                        943         if (!counterif.rst_n)
+    7               1                       6641         else if (!counterif.load_n)
+    9               1                       2030         else if (counterif.ce)begin
+                                             843     All False Count
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    10                                      2030     Count coming in to IF
+    10              1                       1004             if (counterif.up_down)
+    12              1                       1026             else 
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    17                                      8676     Count coming in to IF
+    17              1                        552     assign counterif.max_count = (counterif.count_out == {counterif.WIDTH{1'b1}})? 1:0;
+    17              2                       8124     assign counterif.max_count = (counterif.count_out == {counterif.WIDTH{1'b1}})? 1:0;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    18                                      8676     Count coming in to IF
+    18              1                        933     assign counterif.zero = (counterif.count_out == 0)? 1:0;
+    18              2                       7743     assign counterif.zero = (counterif.count_out == 0)? 1:0;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       2         2         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /counter_top/dut --
+
+  File counter.sv
+----------------Focused Condition View-------------------
+Line       17 Item    1  (counterif.count_out == {counterif.WIDTH{1}})
+Condition totals: 1 of 1 input term covered = 100.00%
+
+                                     Input Term   Covered  Reason for no coverage   Hint
+                                    -----------  --------  -----------------------  --------------
+  (counterif.count_out == {counterif.WIDTH{1}})         Y
+
+     Rows:       Hits  FEC Target                                       Non-masking condition(s)      
+ ---------  ---------  --------------------                             -------------------------     
+  Row   1:          1  (counterif.count_out == {counterif.WIDTH{1}})_0  -                             
+  Row   2:          1  (counterif.count_out == {counterif.WIDTH{1}})_1  -                             
+
+----------------Focused Condition View-------------------
+Line       18 Item    1  (counterif.count_out == 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+                  Input Term   Covered  Reason for no coverage   Hint
+                 -----------  --------  -----------------------  --------------
+  (counterif.count_out == 0)         Y
+
+     Rows:       Hits  FEC Target                    Non-masking condition(s)      
+ ---------  ---------  --------------------          -------------------------     
+  Row   1:          1  (counterif.count_out == 0)_0  -                             
+  Row   2:          1  (counterif.count_out == 0)_1  -                             
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       7         7         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /counter_top/dut --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File counter.sv
+    2                                                module counter (counter_if.DUT counterif);
+    3                                                
+    4               1                      10457     always @(posedge counterif.clk or negedge counterif.rst_n) begin
+    5                                                    if (!counterif.rst_n)
+    6               1                        943             counterif.count_out <= 0;
+    7                                                    else if (!counterif.load_n)
+    8               1                       6641             counterif.count_out <= counterif.data_load;
+    9                                                    else if (counterif.ce)begin
+    10                                                       if (counterif.up_down)
+    11              1                       1004                 counterif.count_out <= counterif.count_out + 1;
+    12                                                       else 
+    13              1                       1026                 counterif.count_out <= counterif.count_out - 1;
+    14                                                   end
+    15                                               end
+    16                                               
+    17              1                       8677     assign counterif.max_count = (counterif.count_out == {counterif.WIDTH{1'b1}})? 1:0;
+    18              1                       8677     assign counterif.zero = (counterif.count_out == 0)? 1:0;
+
+
+=================================================================================
+=== Instance: /counter_top
+=== Design Unit: work.counter_top
+=================================================================================
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       4         4         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /counter_top --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File counter_top.sv
+    1                                                module counter_top();
+    2                                                
+    3                                                    bit clk;
+    4                                                    initial begin
+    5               1                          1             clk = 0;
+    6               1                          1             forever #5 clk = ~clk;
+    6               2                      20003     
+    6               3                      20002     
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                          2         2         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /counter_top --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                               clk           1           1      100.00 
+
+Total Node Count     =          1 
+Toggled Node Count   =          1 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (2 of 2 bins)
+
+=================================================================================
+=== Instance: /counter_package
+=== Design Unit: work.counter_package
+=================================================================================
+
+Covergroup Coverage:
+    Covergroups                      1        na        na   100.00%
+        Coverpoints/Crosses          5        na        na        na
+            Covergroup Bins         50        50         0   100.00%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /counter_package/counter_class/counter_group    100.00%        100          -    Covered              
+    covered/total bins:                                    50         50          -                      
+    missing/total bins:                                     0         50          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint load_data_cp                           100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint count_up                               100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint count_up_overflow                      100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint count_down                             100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint count_down_overflow                    100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/counter_package::counter_class::counter_group  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    50         50          -                      
+    missing/total bins:                                     0         50          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint load_data_cp                           100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                       417          1          -    Covered              
+        bin auto[1]                                       426          1          -    Covered              
+        bin auto[2]                                       390          1          -    Covered              
+        bin auto[3]                                       379          1          -    Covered              
+        bin auto[4]                                       385          1          -    Covered              
+        bin auto[5]                                       392          1          -    Covered              
+        bin auto[6]                                       423          1          -    Covered              
+        bin auto[7]                                       392          1          -    Covered              
+        bin auto[8]                                       431          1          -    Covered              
+        bin auto[9]                                       435          1          -    Covered              
+        bin auto[10]                                      452          1          -    Covered              
+        bin auto[11]                                      451          1          -    Covered              
+        bin auto[12]                                      405          1          -    Covered              
+        bin auto[13]                                      420          1          -    Covered              
+        bin auto[14]                                      402          1          -    Covered              
+        bin auto[15]                                      412          1          -    Covered              
+    Coverpoint count_up                               100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                       381          1          -    Covered              
+        bin auto[1]                                       232          1          -    Covered              
+        bin auto[2]                                       184          1          -    Covered              
+        bin auto[3]                                       160          1          -    Covered              
+        bin auto[4]                                       175          1          -    Covered              
+        bin auto[5]                                       186          1          -    Covered              
+        bin auto[6]                                       180          1          -    Covered              
+        bin auto[7]                                       167          1          -    Covered              
+        bin auto[8]                                       215          1          -    Covered              
+        bin auto[9]                                       206          1          -    Covered              
+        bin auto[10]                                      213          1          -    Covered              
+        bin auto[11]                                      226          1          -    Covered              
+        bin auto[12]                                      185          1          -    Covered              
+        bin auto[13]                                      182          1          -    Covered              
+        bin auto[14]                                      203          1          -    Covered              
+        bin auto[15]                                      199          1          -    Covered              
+    Coverpoint count_up_overflow                      100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin up_overflow                                    35          1          -    Covered              
+    Coverpoint count_down                             100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                       364          1          -    Covered              
+        bin auto[1]                                       222          1          -    Covered              
+        bin auto[2]                                       180          1          -    Covered              
+        bin auto[3]                                       199          1          -    Covered              
+        bin auto[4]                                       188          1          -    Covered              
+        bin auto[5]                                       194          1          -    Covered              
+        bin auto[6]                                       204          1          -    Covered              
+        bin auto[7]                                       180          1          -    Covered              
+        bin auto[8]                                       188          1          -    Covered              
+        bin auto[9]                                       216          1          -    Covered              
+        bin auto[10]                                      202          1          -    Covered              
+        bin auto[11]                                      201          1          -    Covered              
+        bin auto[12]                                      217          1          -    Covered              
+        bin auto[13]                                      204          1          -    Covered              
+        bin auto[14]                                      192          1          -    Covered              
+        bin auto[15]                                      218          1          -    Covered              
+    Coverpoint count_down_overflow                    100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin down_overflow                                  60          1          -    Covered              
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       1         1         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /counter_package --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File counter_package.sv
+    1                                                package counter_package ;
+    2                                                    parameter WIDTH = 4;
+    3                                                
+    4                                                    class counter_class;
+    5                                                        bit clk;
+    6                                                        rand logic rst_n;
+    7                                                        rand logic load_n;
+    8                                                        rand logic up_down;
+    9                                                        rand logic ce;
+    10                                                       rand logic [WIDTH-1:0] data_load;
+    11                                                       logic [WIDTH-1:0] count_out;
+    12                                                       constraint counter_constraint{
+    13                                                           rst_n dist {0 :/ 5, 1 :/95};
+    14                                                           load_n dist {0 :/ 70, 1 :/30};
+    15                                                           ce dist {1 :/ 70, 0 :/30};
+    16                                                       }
+    17                                                       covergroup counter_group @(posedge clk);
+    18                                                           load_data_cp : coverpoint data_load iff (!load_n && rst_n);
+    19                                                           count_up : coverpoint count_out iff(ce && rst_n && up_down);
+    20                                                           count_up_overflow : coverpoint count_out iff(ce && rst_n && up_down){
+    21                                                               bins up_overflow = ({WIDTH{1'b1}} => 0);
+    22                                                           }
+    23                                                           count_down : coverpoint count_out iff(ce && rst_n && !up_down);
+    24                                                           count_down_overflow : coverpoint count_out iff(ce && rst_n && !up_down){
+    25                                                               bins down_overflow = (0 => {WIDTH{1'b1}});
+    26                                                           }
+    27                                                       endgroup
+    28                                                       function new();
+    29              1                          1                 counter_group = new();
+
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /counter_package/counter_class/counter_group    100.00%        100          -    Covered              
+    covered/total bins:                                    50         50          -                      
+    missing/total bins:                                     0         50          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint load_data_cp                           100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint count_up                               100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint count_up_overflow                      100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint count_down                             100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint count_down_overflow                    100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/counter_package::counter_class::counter_group  
+                                                      100.00%        100          -    Covered              
+    covered/total bins:                                    50         50          -                      
+    missing/total bins:                                     0         50          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint load_data_cp                           100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                       417          1          -    Covered              
+        bin auto[1]                                       426          1          -    Covered              
+        bin auto[2]                                       390          1          -    Covered              
+        bin auto[3]                                       379          1          -    Covered              
+        bin auto[4]                                       385          1          -    Covered              
+        bin auto[5]                                       392          1          -    Covered              
+        bin auto[6]                                       423          1          -    Covered              
+        bin auto[7]                                       392          1          -    Covered              
+        bin auto[8]                                       431          1          -    Covered              
+        bin auto[9]                                       435          1          -    Covered              
+        bin auto[10]                                      452          1          -    Covered              
+        bin auto[11]                                      451          1          -    Covered              
+        bin auto[12]                                      405          1          -    Covered              
+        bin auto[13]                                      420          1          -    Covered              
+        bin auto[14]                                      402          1          -    Covered              
+        bin auto[15]                                      412          1          -    Covered              
+    Coverpoint count_up                               100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                       381          1          -    Covered              
+        bin auto[1]                                       232          1          -    Covered              
+        bin auto[2]                                       184          1          -    Covered              
+        bin auto[3]                                       160          1          -    Covered              
+        bin auto[4]                                       175          1          -    Covered              
+        bin auto[5]                                       186          1          -    Covered              
+        bin auto[6]                                       180          1          -    Covered              
+        bin auto[7]                                       167          1          -    Covered              
+        bin auto[8]                                       215          1          -    Covered              
+        bin auto[9]                                       206          1          -    Covered              
+        bin auto[10]                                      213          1          -    Covered              
+        bin auto[11]                                      226          1          -    Covered              
+        bin auto[12]                                      185          1          -    Covered              
+        bin auto[13]                                      182          1          -    Covered              
+        bin auto[14]                                      203          1          -    Covered              
+        bin auto[15]                                      199          1          -    Covered              
+    Coverpoint count_up_overflow                      100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin up_overflow                                    35          1          -    Covered              
+    Coverpoint count_down                             100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin auto[0]                                       364          1          -    Covered              
+        bin auto[1]                                       222          1          -    Covered              
+        bin auto[2]                                       180          1          -    Covered              
+        bin auto[3]                                       199          1          -    Covered              
+        bin auto[4]                                       188          1          -    Covered              
+        bin auto[5]                                       194          1          -    Covered              
+        bin auto[6]                                       204          1          -    Covered              
+        bin auto[7]                                       180          1          -    Covered              
+        bin auto[8]                                       188          1          -    Covered              
+        bin auto[9]                                       216          1          -    Covered              
+        bin auto[10]                                      202          1          -    Covered              
+        bin auto[11]                                      201          1          -    Covered              
+        bin auto[12]                                      217          1          -    Covered              
+        bin auto[13]                                      204          1          -    Covered              
+        bin auto[14]                                      192          1          -    Covered              
+        bin auto[15]                                      218          1          -    Covered              
+    Coverpoint count_down_overflow                    100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin down_overflow                                  60          1          -    Covered              
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
+
+DIRECTIVE COVERAGE:
+--------------------------------------------------------------------------------------------
+Name                                     Design Design   Lang File(Line)      Hits Status    
+                                         Unit   UnitType                                     
+--------------------------------------------------------------------------------------------
+/counter_top/dut/counter_sva_bind/c_load counter_sva Verilog  SVA  counter_sva.sv(30)
+                                                                              6326 Covered   
+/counter_top/dut/counter_sva_bind/c_stable 
+                                         counter_sva Verilog  SVA  counter_sva.sv(33)
+                                                                               803 Covered   
+/counter_top/dut/counter_sva_bind/c_increment 
+                                         counter_sva Verilog  SVA  counter_sva.sv(36)
+                                                                               952 Covered   
+/counter_top/dut/counter_sva_bind/c_decrement 
+                                         counter_sva Verilog  SVA  counter_sva.sv(39)
+                                                                               977 Covered   
+/counter_top/dut/counter_sva_bind/c_max  counter_sva Verilog  SVA  counter_sva.sv(42)
+                                                                               605 Covered   
+/counter_top/dut/counter_sva_bind/c_zero counter_sva Verilog  SVA  counter_sva.sv(45)
+                                                                              1575 Covered   
+
+TOTAL DIRECTIVE COVERAGE: 100.00%  COVERS: 6
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/counter_top/test/#anonblk#95084642#14#4#/#ublk#95084642#14/immed__15
+                     counter_tb.sv(15)                  0          1
+/counter_top/dut/counter_sva_bind/a_load
+                     counter_sva.sv(29)                 0          1
+/counter_top/dut/counter_sva_bind/a_stable
+                     counter_sva.sv(32)                 0          1
+/counter_top/dut/counter_sva_bind/a_increment
+                     counter_sva.sv(35)                 0          1
+/counter_top/dut/counter_sva_bind/a_decrement
+                     counter_sva.sv(38)                 0          1
+/counter_top/dut/counter_sva_bind/a_max
+                     counter_sva.sv(41)                 0          1
+/counter_top/dut/counter_sva_bind/a_zero
+                     counter_sva.sv(44)                 0          1
+/counter_top/dut/counter_sva_bind/a_reset
+                     counter_sva.sv(49)                 0          1
+
+Total Coverage By Instance (filtered view): 100.00%
+

@@ -1,0 +1,103 @@
+m255
+K4
+z2
+Z0 !s99 nomlopt
+R0
+R0
+R0
+!s11f vlog 2021.1 2021.01, Jan 19 2021
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z1 dC:/questasim64_2021.1/examples
+T_opt
+!s110 1757381744
+VLDS?V7Pef3CEhRk[YVNYo3
+04 8 4 work exercise fast 0
+=4-a44cc850107e-68bf846f-2de-2064
+!s124 OEM100
+o-quiet -auto_acc_if_foreign -work work +acc
+Z2 tCvgOpt 0
+n@_opt
+OL;O;2021.1;73
+R1
+vexercise
+Z3 DXx6 sv_std 3 std 0 22 9oUSJO;AeEaW`l:M@^WG92
+Z4 DXx4 work 3 pkg 0 22 ;?og3]7h4Uz:L`PNM=;Un1
+DXx4 work 19 module_file_sv_unit 0 22 ;DMPRC`J8FD5XHBOY>1EZ3
+Z5 !s110 1757382109
+VDg1SIo80bB@j0V0VzS_@n1
+r1
+!s85 0
+!i10b 1
+!s100 5mOUOJjl]njJ<G]?1@PeW1
+IoPbNiNe9Pood]3ID:=0:`1
+!s105 module_file_sv_unit
+S1
+Z6 dD:/Verification Diploma En.Kareem Waseem/Labs/Lab2/Exercise1
+Z7 w1757382104
+Z8 8D:/Verification Diploma En.Kareem Waseem/Labs/Lab2/Exercise1/module_file.sv
+Z9 FD:/Verification Diploma En.Kareem Waseem/Labs/Lab2/Exercise1/module_file.sv
+!i122 51
+L0 3 11
+Z10 OL;L;2021.1;73
+31
+Z11 !s108 1757382109.000000
+Z12 !s107 D:/Verification Diploma En.Kareem Waseem/Labs/Lab2/Exercise1/module_file.sv|
+Z13 !s90 -reportprogress|300|-work|work|-vopt|-sv|-stats=none|D:/Verification Diploma En.Kareem Waseem/Labs/Lab2/Exercise1/module_file.sv|
+!i113 0
+Z14 o-work work -sv -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R2
+Xmodule_file_sv_unit
+R3
+R4
+R5
+V;DMPRC`J8FD5XHBOY>1EZ3
+r1
+!s85 0
+!i10b 1
+!s100 G]nm@Y2H0g89XPNgk]CJM2
+I;DMPRC`J8FD5XHBOY>1EZ3
+!i103 1
+S1
+R6
+R7
+R8
+R9
+!i122 51
+Z15 L0 1 0
+R10
+31
+R11
+R12
+R13
+!i113 0
+R14
+R2
+Xpkg
+R3
+R5
+!i10b 1
+!s100 7;>V@OWU[Hj1a@_7Q_]4E2
+I;?og3]7h4Uz:L`PNM=;Un1
+S1
+R6
+w1757381890
+8D:/Verification Diploma En.Kareem Waseem/Labs/Lab2/Exercise1/package_pkg.sv
+FD:/Verification Diploma En.Kareem Waseem/Labs/Lab2/Exercise1/package_pkg.sv
+!i122 52
+R15
+V;?og3]7h4Uz:L`PNM=;Un1
+R10
+r1
+!s85 0
+31
+R11
+!s107 D:/Verification Diploma En.Kareem Waseem/Labs/Lab2/Exercise1/package_pkg.sv|
+!s90 -reportprogress|300|-work|work|-vopt|-sv|-stats=none|D:/Verification Diploma En.Kareem Waseem/Labs/Lab2/Exercise1/package_pkg.sv|
+!i113 0
+R14
+R2

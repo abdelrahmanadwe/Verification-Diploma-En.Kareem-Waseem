@@ -1,0 +1,392 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /config_reg_tb/DUT
+=== Design Unit: work.config_reg
+=================================================================================
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         76        76         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /config_reg_tb/DUT --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                      address[0-2]           1           1                              100.00 
+                                               clk           1           1                              100.00 
+                                     data_in[0-15]           1           1                              100.00 
+                                    data_out[15-0]           1           1                              100.00 
+                                             reset           1           1                              100.00 
+                                             write           1           1                              100.00 
+
+Total Node Count     =         38 
+Toggled Node Count   =         38 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (76 of 76 bins)
+
+=================================================================================
+=== Instance: /config_reg_tb
+=== Design Unit: work.config_reg_tb
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         2         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /config_reg_tb
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File config_reg_tb.sv
+------------------------------------IF Branch------------------------------------
+    240                                      171     Count coming in to IF
+    240             1                         73             if(Expected_output === data_out)begin
+    243             1                         98             else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       1         1         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /config_reg_tb --
+
+  File config_reg_tb.sv
+----------------Focused Condition View-------------------
+Line       240 Item    1  (Expected_output === data_out)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+                      Input Term   Covered  Reason for no coverage   Hint
+                     -----------  --------  -----------------------  --------------
+  (Expected_output === data_out)         Y
+
+     Rows:       Hits  FEC Target                        Non-masking condition(s)      
+ ---------  ---------  --------------------              -------------------------     
+  Row   1:          1  (Expected_output === data_out)_0  -                             
+  Row   2:          1  (Expected_output === data_out)_1  -                             
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                     156       156         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /config_reg_tb --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File config_reg_tb.sv
+    1                                                module config_reg_tb();
+    2                                                
+    3                                                    typedef enum logic [2:0] {  adc0_reg, // the most significant bit is always one
+    4                                                                                adc1_reg, // the data order is wrong {data_in[7:4], data_in[3:0], data_in[15:12], data_in[11:8]}
+    5                                                                                temp_sensor0_reg, // it is always shifted left by 1
+    6                                                                                temp_sensor1_reg,
+    7                                                                                analog_test, //error : reset_value is (16'habcc) instead of (16'habcd)
+    8                                                                                digital_test, // it can be read but if you try to write it the amp_gain_reg will be written instead
+    9                                                                                amp_gain,     // it can be read but if you try to write it the digital_test_reg will be written instead
+    10                                                                               digital_config /* the most significant bit is always zero*/}reg_address_t;
+    11                                               
+    12                                                   
+    13                                                   logic [15:0] reset_assoc[reg_address_t];
+    14                                               
+    15                                               
+    16                                               	logic clk;
+    17                                               	logic reset;
+    18                                               	logic write;
+    19                                               	logic [15:0] data_in;
+    20                                               	reg_address_t address;
+    21                                               	logic [15:0] data_out;
+    22                                               
+    23                                                   int correct_cout, error_cout;
+    24                                                   config_reg DUT(
+    25                                               	    clk,
+    26                                               		reset,
+    27                                               		write,
+    28                                               		data_in,
+    29                                               		address,
+    30                                               		data_out
+    31                                                   );
+    32                                               
+    33                                                   initial begin
+    34              1                          1             clk = 0;
+    35              1                          1             forever begin
+    36              1                        383                 #5 clk = ~clk;
+    36              2                        382     
+    37                                                       end
+    38                                                   end
+    39                                               
+    40                                                   initial begin
+    41              1                          1             set_assoc_values();
+    42              1                          1             assert_reset();
+    43              1                          1             check_extreme_values();
+    44              1                          1             check_zeros();
+    45              1                          1             check_extreme_values();
+    46              1                          1             check_digital_test();
+    47                                               
+    48              1                          1             check_amp_gain();
+    49              1                          1             check_analog_test();
+    50              1                          1             check_temp_sensor0();
+    51              1                          1             check_digital_config();
+    52              1                          1             check_adc0_reg();
+    53              1                          1             check_adc1_reg();
+    54              1                          1             check_temp_sensor1();
+    55              1                          1             $display("at the end of the test : correct_cout = 0d%0d, error_cout = 0d%0d", correct_cout, error_cout);
+    56              1                          1             $stop;
+    57                                                   end
+    58                                                   task set_assoc_values();
+    59              1                          1             reset_assoc[adc0_reg] = 16'hFFFF;
+    60              1                          1             reset_assoc[adc1_reg] = 16'h0;
+    61              1                          1             reset_assoc[temp_sensor0_reg] = 16'h0;
+    62              1                          1             reset_assoc[temp_sensor1_reg] = 16'h0;
+    63              1                          1             reset_assoc[analog_test] = 16'hABCD;
+    64              1                          1             reset_assoc[digital_test] = 16'h0;
+    65              1                          1             reset_assoc[amp_gain] = 16'h0;
+    66              1                          1             reset_assoc[digital_config] = 16'h1;
+    67                                                   endtask
+    68                                               
+    69                                                   task assert_reset();
+    70              1                          1             reset = 1;
+    71              1                          1             check_reset_values();
+    72              1                          1             reset = 0;
+    73                                                   endtask
+    74                                               
+    75                                                   task check_reset_values();
+    76              1                          9             foreach (reset_assoc[i]) begin
+    77              1                          8                 address = i;
+    78              1                          8                 check_result(reset_assoc[address]);
+    79                                                       end
+    80                                                   endtask
+    81                                               
+    82                                                   task check_extreme_values();
+    83              1                          2             write = 1;
+    84              1                          2             data_in = 16'hFFFF;
+    85              1                          2             for (address = adc0_reg; address < address.last(); address = address.next()) begin
+    85              2                         14     
+    86              1                         14                 check_result(data_in);
+    87                                                       end
+    88              1                          2             check_result(data_in);
+    89                                                   endtask
+    90                                               
+    91                                                   task check_zeros();
+    92              1                          1             write = 1;
+    93              1                          1             data_in = 16'h0000;
+    94              1                          1             for (address = adc0_reg; address < address.last(); address = address.next()) begin
+    94              2                          7     
+    95              1                          7                 check_result(data_in);
+    96                                                       end
+    97              1                          1             check_result(data_in);
+    98              1                          1             write = 0;
+    99                                                   endtask
+    100                                                  task check_digital_test();
+    101                                                      
+    102             1                          1             $display("---------------digital_test checking-------------------");
+    103             1                          1             $display("----errors----");
+    104             1                          1             for (int i=0; i<10; ++i) begin
+    104             2                         10     
+    105             1                         10                 write = 1;
+    106             1                         10                 address = digital_test;
+    107             1                         10                 data_in = $random();
+    108             1                         10                 check_result(data_in);
+    109                                                      end //error
+    110             1                          1             $display("----no errors------");
+    111             1                          1             for (int i=0; i<10; ++i) begin
+    111             2                         10     
+    112             1                         10                 write = 1;
+    113             1                         10                 address = amp_gain;
+    114             1                         10                 data_in = $random();
+    115             1                         10                 @(negedge clk);
+    116             1                         10                 write = 0;
+    117             1                         10                 address = digital_test;
+    118             1                         10                 check_result(data_in);
+    119             1                         10                 $display("----no errors------");
+    120                                                      end //no error
+    121                                              
+    122             1                          1             $display("------errors again-----");
+    123             1                          1             for (int i=0; i<10; ++i) begin
+    123             2                         10     
+    124             1                         10                 write = 1;
+    125             1                         10                 address = digital_test;
+    126             1                         10                 data_in = $random();
+    127             1                         10                 check_result(data_in);
+    128                                                      end //error
+    129                                              
+    130                                                  endtask
+    131                                              
+    132                                                  task check_amp_gain();
+    133                                                      
+    134             1                          1             $display("---------------amp_gain checking-------------------");
+    135             1                          1             $display("----errors----");
+    136             1                          1             for (int i=0; i<10; ++i) begin
+    136             2                         10     
+    137             1                         10                 write = 1;
+    138             1                         10                 address = amp_gain;
+    139             1                         10                 data_in = $random();
+    140             1                         10                 check_result(data_in);
+    141                                                      end //error
+    142             1                          1             $display("----no errors------");
+    143             1                          1             for (int i=0; i<10; ++i) begin
+    143             2                         10     
+    144             1                         10                 write = 1;
+    145             1                         10                 address = digital_test;
+    146             1                         10                 data_in = $random();
+    147             1                         10                 @(negedge clk);
+    148             1                         10                 write = 0;
+    149             1                         10                 address = amp_gain;
+    150             1                         10                 check_result(data_in);
+    151             1                         10                 $display("----no errors------");
+    152                                                      end //no error
+    153                                              
+    154             1                          1             $display("------errors again-----");
+    155             1                          1             for (int i=0; i<10; ++i) begin
+    155             2                         10     
+    156             1                         10                 write = 1;
+    157             1                         10                 address = amp_gain;
+    158             1                         10                 data_in = $random();
+    159             1                         10                 check_result(data_in);
+    160                                                      end //error
+    161                                              
+    162                                              
+    163                                                  endtask
+    164                                              
+    165                                                  task check_analog_test();
+    166                                              
+    167             1                          1             reset = 1;
+    168             1                          1             address = analog_test;
+    169             1                          1             check_result(16'hABCD); //error
+    170             1                          1             reset = 0;
+    171             1                          1             for (int i=0; i<10; ++i) begin
+    171             2                         10     
+    172             1                         10                 write = 1;
+    173             1                         10                 address = analog_test;
+    174             1                         10                 data_in = $random();
+    175             1                         10                 check_result(data_in);
+    176                                                      end
+    177                                                  endtask
+    178                                              
+    179                                                  task check_temp_sensor0();
+    180             1                          1             for (int i=1; i<16'hFFFF; i <<=1) begin
+    180             2                         16     
+    181             1                         16                 write = 1;
+    182             1                         16                 address = temp_sensor0_reg;
+    183             1                         16                 data_in = i;
+    184             1                         16                 check_result(data_in);
+    185                                                      end
+    186                                                  endtask
+    187                                                  task check_digital_config();
+    188             1                          1             for (int i=0; i<10; ++i) begin
+    188             2                         10     
+    189             1                         10                 write = 1;
+    190             1                         10                 address = digital_config;
+    191             1                         10                 data_in = $urandom_range(16'h8000, 16'hFFFF);
+    192             1                         10                 check_result(data_in);
+    193                                                      end
+    194                                                  endtask
+    195                                              
+    196                                                  task check_adc0_reg();
+    197             1                          1             for (int i=0; i<10; ++i) begin
+    197             2                         10     
+    198             1                         10                 write = 1;
+    199             1                         10                 address = adc0_reg;
+    200             1                         10                 data_in = $urandom_range(16'h0000, 16'h7FFF);
+    201             1                         10                 check_result(data_in);
+    202                                                      end
+    203                                                  endtask
+    204                                              
+    205                                                  task check_adc1_reg();
+    206             1                          1             for (int i=0; i<10; ++i) begin
+    206             2                         10     
+    207             1                         10                 write = 1;
+    208             1                         10                 address = adc1_reg;
+    209             1                         10                 data_in = $random;
+    210             1                         10                 check_result(data_in);
+    211                                                      end
+    212                                                  endtask
+    213                                              
+    214                                                  task check_temp_sensor1();
+    215             1                          1             for (int i=0; i<10; i++) begin
+    215             2                         10     
+    216             1                         10                 write = 1;
+    217             1                         10                 address = temp_sensor1_reg;
+    218             1                         10                 data_in = $random;
+    219             1                         10                 check_result(data_in);
+    220                                                      end
+    221             1                          1             reset = 1;
+    222             1                          1             address = temp_sensor1_reg;
+    223             1                          1             check_result(reset_assoc[temp_sensor1_reg]);
+    224             1                          1             reset = 0;
+    225             1                          1             for (int i=0; i<10; i++) begin
+    225             2                         10     
+    226             1                         10                 write = 1;
+    227             1                         10                 address = temp_sensor1_reg;
+    228             1                         10                 data_in = $random;
+    229             1                         10                 check_result(data_in);
+    230                                                      end
+    231             1                          1             reset = 1;
+    232             1                          1             address = temp_sensor1_reg;
+    233             1                          1             check_result(reset_assoc[temp_sensor1_reg]);
+    234             1                          1             reset = 0;
+    235                                                  endtask
+    236                                              
+    237                                                  task check_result( logic [15:0] Expected_output);
+    238                                              
+    239             1                        171             @(negedge clk);
+    240                                                      if(Expected_output === data_out)begin
+    241             1                         73                 correct_cout++;
+    242                                                      end
+    243                                                      else begin
+    244             1                         98                 error_cout++;
+    245             1                         98                 $display("@time : %0t in register : %s the output is : 0h%4h while the expected output is : 0h%4h", $time -5, address, data_out, Expected_output);
+
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        206       104       102    50.48%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /config_reg_tb --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                           address               ENUM type       Value       Count 
+                                                                  adc0_reg           1      100.00 
+                                                                  adc1_reg           1      100.00 
+                                                          temp_sensor0_reg           1      100.00 
+                                                          temp_sensor1_reg           1      100.00 
+                                                               analog_test           1      100.00 
+                                                              digital_test           1      100.00 
+                                                                  amp_gain           1      100.00 
+                                                            digital_config           1      100.00 
+                                               clk           1           1                              100.00 
+                                 correct_cout[0-5]           1           1                              100.00 
+                                   correct_cout[6]           0           1                               50.00 
+                                correct_cout[7-31]           0           0                                0.00 
+                                     data_in[0-15]           1           1                              100.00 
+                                    data_out[0-15]           1           1                              100.00 
+                                   error_cout[0-5]           1           1                              100.00 
+                                     error_cout[6]           0           1                               50.00 
+                                  error_cout[7-31]           0           0                                0.00 
+                                             reset           1           1                              100.00 
+                                             write           1           1                              100.00 
+
+Total Node Count     =        107 
+Toggled Node Count   =         55 
+Untoggled Node Count =         52 
+
+Toggle Coverage      =      50.48% (104 of 206 bins)
+
+
+Total Coverage By Instance (filtered view): 90.95%
+
