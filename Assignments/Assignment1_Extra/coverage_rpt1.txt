@@ -1,0 +1,67 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /\dff_t1_tb#dut 
+=== Design Unit: work.dff
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         3         3         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /\dff_t1_tb#dut 
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File dff.v
+------------------------------------IF Branch------------------------------------
+    7                                          9     Count coming in to IF
+    7               1                          4     
+    11              1                          2     
+                                               3     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       3         3         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /\dff_t1_tb#dut  --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File dff.v
+    6               1                          9     
+    8               1                          4     
+    12              1                          2     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         10        10         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /\dff_t1_tb#dut  --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                               clk           1           1      100.00 
+                                                 d           1           1      100.00 
+                                                en           1           1      100.00 
+                                                 q           1           1      100.00 
+                                               rst           1           1      100.00 
+
+Total Node Count     =          5 
+Toggled Node Count   =          5 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (10 of 10 bins)
+
+
+Total Coverage By Instance (filtered view): 100.00%
+
